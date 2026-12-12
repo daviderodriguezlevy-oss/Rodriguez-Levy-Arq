@@ -78,7 +78,17 @@ h2{font-size:11.5px!important;font-weight:600!important;letter-spacing:.14em;tex
 <script>if(self!==top)document.documentElement.classList.add('emb')</script>
 <style id="credcss">.cred{font-size:12.5px;color:var(--mute);margin:-4px 0 14px;letter-spacing:.01em}.cred b{color:var(--ink);font-weight:500}
 .wm{position:absolute;right:16px;top:14px;z-index:3;pointer-events:none;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(243,238,230,.72);display:flex;align-items:center;gap:10px}
-.wm::before{content:"";width:22px;height:1px;background:rgba(243,238,230,.6)}</style>
+.wm::before{content:"";width:22px;height:1px;background:rgba(243,238,230,.6)}#info{position:absolute;left:16px;bottom:56px;z-index:4;width:min(380px,calc(100% - 32px));background:rgba(17,15,13,.86);border:1px solid rgba(243,236,228,.14);border-radius:14px;padding:16px 18px 14px;color:#d9cfc4;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 12px 40px rgba(0,0,0,.5);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .25s,transform .25s}
+#info.on{opacity:1;transform:none;pointer-events:auto}
+#info .k{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#9b9086;margin-bottom:6px;padding-right:24px}
+#info h3{margin:0 0 8px;font-size:17px;font-weight:500;color:#f3ece4;letter-spacing:-.01em}
+#info .fn{margin:0 0 10px;font-size:13.5px;line-height:1.5;color:#e4dbd1}
+#info .sp{margin:0;padding-top:9px;border-top:1px solid rgba(243,236,228,.1);font-size:12.5px;line-height:1.45;color:#9b9086}
+#info button{position:absolute;right:10px;top:8px;background:none;border:0;color:#9b9086;font-size:22px;line-height:1;cursor:pointer;padding:4px 6px}
+#info button:hover{color:#f3ece4}
+.lay.sel{background:rgba(243,236,228,.08);border-radius:8px}.lay.sel b{color:#f6e7d2}
+@media(max-width:800px){#info{bottom:12px}}
+</style>
 <div class="app">
 <aside class="side">
 <div class="mark"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 14L15 4l12 10"/><path d="M6 12v14h18V12"/><path d="M12 26v-7h6v7"/></svg><span>Arq. David Rodríguez Levy<small>Casa Ospina Duarte</small></span></div>
@@ -95,13 +105,14 @@ h2{font-size:11.5px!important;font-weight:600!important;letter-spacing:.14em;tex
 <label class="chk"><input type="checkbox" id="explode"> Separar los niveles</label>
 <label class="chk"><input type="checkbox" id="edges" checked> Aristas claras</label>
 <label class="chk"><input type="checkbox" id="spin"> Girar solo</label>
-<p class="note">Pasa el cursor (o toca) un elemento para ver su especificación. Arrastra para girar, rueda o pellizca para acercar, clic derecho o dos dedos para desplazar. Diseño estructural preliminar según NSR-10, sujeto a revisión de un ingeniero.</p>
+<p class="note">Toca o haz clic en un elemento para resaltar todos los de su tipo y ver qué es y para qué sirve. Toca el vacío para volver. Arrastra para girar, rueda o pellizca para acercar, clic derecho o dos dedos para desplazar. Diseño estructural preliminar según NSR-10, sujeto a revisión de un ingeniero.</p>
 </aside>
 <main class="view">
 <div class="wm">Arq. David Rodríguez Levy</div>
 <div id="load">Cargando estructura…</div>
 <canvas id="c"></canvas>
 <div id="tip"></div>
+<div id="info" role="dialog" aria-live="polite"></div>
 <div class="lvl">Niveles: desplante −1,10 · cimentación −0,10 · entrepiso +2,90 · cubierta +5,4 a +7,7</div>
 </main>
 </div>
@@ -138,6 +149,7 @@ const T=[
  {k:'pa1',t:'Perfiles cubierta zona de ropas',c:'#9fb4c8',lv:'cub',i:['PA-1 Perfil de aluminio','Tubular 100 × 50 mm c/1,05–1,15 m · policarbonato alveolar 10 mm, P = 11 %']},
  {k:'teja',t:'Teja (transparente)',c:'#5b6b7d',lv:'cub',op:0.16,i:['Cubierta','Teja de barro sobre manto asfáltico y tablero · pendiente 30 %']},
  {k:'muros',t:'Muros (fantasma)',c:'#3a4654',lv:'x',op:0.12,off:1,i:['Mampostería','Muros divisorios no estructurales, con junta contra la estructura']}];
+const FN={"zap": "Reciben el peso de toda la casa que baja por cada columna y lo reparten sobre un área amplia de suelo, para que el terreno lo soporte sin hundirse. Para una casa de dos pisos bastan zapatas; no hacen falta pilotes.", "solado": "Capa delgada de concreto pobre en el fondo de la excavación. Deja una base limpia y nivelada para armar el acero de la zapata y evita que el concreto se mezcle con la tierra.", "dado": "Une la zapata con la columna. Sube la base de la columna hasta el nivel de las vigas de cimentación y le pasa la carga a la zapata.", "vc": "Amarran las zapatas entre sí para que toda la cimentación trabaje como un solo conjunto. Evitan que una columna se asiente más que otra, ayudan frente al sismo y sobre ellas se apoyan los muros del primer piso.", "contrapiso": "Placa de concreto sobre el terreno que forma el piso del primer nivel. Aísla de la humedad del suelo y recibe el acabado del piso.", "vc2": "Vigas pequeñas que cimientan la zona de ropas, una construcción liviana adosada a la casa, y la amarran a la cimentación principal.", "contrapiso2": "Placa de piso de la zona de ropas, un poco más baja que el resto de la casa para que el agua no pase hacia adentro.", "col": "Llevan el peso de la cubierta y del entrepiso hasta la cimentación. Junto con las vigas forman los pórticos que sostienen la casa y resisten el sismo.", "col2": "Confinan los muros de la zona de ropas para que no se agrieten ni se vuelquen. Allí no hacen falta columnas grandes porque la cubierta es liviana.", "ve": "Reciben el peso de la losa del segundo piso y lo llevan a las columnas. Amarran las columnas a media altura y completan los pórticos resistentes al sismo.", "vb": "Bordean el hueco de la escalera. Como ahí no hay losa, recogen las cargas del borde del vacío y las pasan a las vigas y columnas vecinas.", "losa": "Placa de concreto que es el piso del segundo nivel y el techo del primero. Reparte las cargas hacia las vigas y hace que toda la planta se mueva unida durante un sismo.", "escalera_p": "Conecta el primer y el segundo piso: una losa inclinada en dos tramos con un descanso a media altura, apoyada abajo en la cimentación y arriba en las vigas brochales.", "escalera": "Escalones que salvan las diferencias de nivel dentro del segundo piso, hacia la habitación principal y la oficina.", "va": "Coronan muros y columnas en la parte alta y siguen la pendiente del techo. Amarran todo el último nivel y sirven de apoyo a la estructura de la cubierta.", "vcu": "Viga en el punto más alto del techo, donde se encuentran las dos aguas. Recibe las correas de ambos lados y marca la línea de la cumbrera.", "correa": "Perfiles metálicos livianos que van de viga a viga y sostienen el tablero y la teja. Reparten el peso del techo hacia las vigas de amarre y la cumbrera.", "va2": "Coronan los muros de la zona de ropas y reciben su cubierta liviana.", "pa1": "Estructura de aluminio que sostiene las láminas de policarbonato de la zona de ropas y deja pasar la luz natural."};
 const cv=document.getElementById('c'),tip=document.getElementById('tip');
 const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.localClippingEnabled=true;R.setClearColor(0x0a0a0a,1);
 const S=new THREE.Scene();S.fog=new THREE.FogExp2(0x0a0a0a,0.011);
@@ -173,6 +185,7 @@ function build(d){
     else if(d.beam[k]){geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(beams(d.beam[k]),3))}
     else if(d.cyl[k])geo=cyls(d.cyl[k]);
     else if(d.mesh[k]){const t=d.mesh[k],p=[];for(let i=0;i<t.length;i+=3)p.push(...P(t[i],t[i+1],t[i+2]));geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(p,3))}
+    if(d.box[k]){def.n=d.box[k].length/6}else if(d.beam[k]){let L=0;const b=d.beam[k];for(let i=0;i<b.length;i+=9)L+=Math.hypot(b[i+3]-b[i],b[i+4]-b[i+1],b[i+5]-b[i+2]);def.L=L}
     if(geo)add(def,geo)});
 }
 // panel
@@ -200,12 +213,33 @@ function hover(cx,cy){const r=cv.getBoundingClientRect();mv.set((cx-r.left)/r.wi
     const w=tip.offsetWidth;tip.style.left=Math.min(cx-r.left+16,r.width-w-10)+'px';tip.style.top=(cy-r.top+16)+'px'}else tip.style.display='none'}
 cv.addEventListener('pointermove',e=>{if(e.buttons)return;hover(e.clientX,e.clientY)});
 cv.addEventListener('pointerleave',()=>tip.style.display='none');
-cv.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')hover(e.clientX,e.clientY)});
+let pd=null;cv.addEventListener('pointerdown',e=>{pd=[e.clientX,e.clientY,performance.now()]});
+cv.addEventListener('pointerup',e=>{if(!pd)return;const mv2=Math.hypot(e.clientX-pd[0],e.clientY-pd[1]),dt=performance.now()-pd[2];pd=null;if(mv2>6||dt>600||e.button>0)return;
+  const r=cv.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mv,CAM);
+  const hit=ray.intersectObjects(pick.filter(m=>m.parent.visible),false).find(h=>!clip.length||h.point.y<=clip[0].constant);
+  setSel(hit?hit.object.userData.def:null);tip.style.display='none'});
+// seleccion: resalta todos los elementos del mismo tipo
+const info=document.getElementById('info');let sel=null,pulse=0;
+const fmt=n=>n.toLocaleString('es-CO',{maximumFractionDigits:0});
+function setSel(def){sel=def;const eOn=document.getElementById('edges').checked;
+  T.forEach(t=>{const g=G[t.k];if(!g)return;const me=g.children[0],m=me.material;
+    if(!m.userData.o)m.userData.o={c:m.color.clone(),op:m.opacity,tr:m.transparent,dw:m.depthWrite};const o=m.userData.o;
+    const e=g.children[1];
+    if(!def){m.color.copy(o.c);m.opacity=o.op;m.transparent=o.tr;m.depthWrite=o.dw;if(m.emissive)m.emissive.setRGB(0,0,0);if(e)e.visible=e.material===edgeMat?eOn:true}
+    else if(t===def){g.visible=true;m.color.set('#f6e7d2');m.opacity=o.op<1?0.92:1;m.transparent=o.op<1;m.depthWrite=true;if(m.emissive)m.emissive.set('#4a3422');if(e)e.visible=true}
+    else{m.color.copy(o.c);m.transparent=true;m.opacity=Math.min(o.op,0.09);m.depthWrite=false;if(m.emissive)m.emissive.setRGB(0,0,0);if(e)e.visible=false}
+    m.needsUpdate=true});
+  box.querySelectorAll('.lay').forEach(el=>{el.classList.toggle('sel',!!def&&el.dataset.k===def.k);if(def&&el.dataset.k===def.k){el.classList.remove('off');el.querySelector('input').checked=true}});
+  if(!def){info.classList.remove('on');return}
+  const q=def.n?`${def.n} ${def.n===1?'elemento':'elementos'}`:def.L?`${fmt(def.L)} m en total`:'';
+  info.innerHTML=`<button id="infoX" aria-label="Cerrar">×</button><span class="k">${def.t}${q?' · '+q:''}</span><h3>${def.i[0]}</h3><p class="fn">${FN[def.k]||''}</p><p class="sp">${def.i[1]}</p>`;
+  info.classList.add('on');document.getElementById('infoX').addEventListener('click',()=>setSel(null))}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&sel)setSel(null)});
 const C=new THREE.EffectComposer(R);C.addPass(new THREE.RenderPass(S,CAM));C.addPass(new THREE.UnrealBloomPass(new THREE.Vector2(512,512),0.5,0.4,0.93));
 function size(){const r=cv.parentElement.getBoundingClientRect();R.setSize(r.width,r.height,false);C.setSize(r.width,r.height);CAM.aspect=r.width/Math.max(1,r.height);CAM.updateProjectionMatrix()}
 new ResizeObserver(size).observe(cv.parentElement);
 go('iso',true);size();
-function loop(n){if(anim)anim(n);ex+=(exT-ex)*0.12;LV.cim.position.y=-3*ex;LV.cub.position.y=3*ex;LV.ent.position.y=1.2*ex;OC.update();C.render();requestAnimationFrame(loop)}
+function loop(n){if(anim)anim(n);ex+=(exT-ex)*0.12;LV.cim.position.y=-3*ex;LV.cub.position.y=3*ex;LV.ent.position.y=1.2*ex;if(sel&&G[sel.k]){pulse+=0.05;const m=G[sel.k].children[0].material;if(m.emissive)m.emissive.setRGB(.2+.12*Math.sin(pulse),.14+.08*Math.sin(pulse),.08+.05*Math.sin(pulse))}OC.update();C.render();requestAnimationFrame(loop)}
 window.__cam=CAM;window.__oc=OC;window.__G=G;window.__ex=v=>{exT=v;ex=v};
 fetch('estructura.json').then(r=>r.json()).then(d=>{build(d);document.getElementById('load').remove()}).catch(e=>{document.getElementById('load').textContent='No se pudo cargar la estructura.';console.error(e)});
 requestAnimationFrame(loop);
