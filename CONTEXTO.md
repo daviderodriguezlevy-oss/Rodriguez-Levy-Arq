@@ -28,7 +28,7 @@ Este archivo resume todo lo trabajado con Claude, para que una conversación nue
 **Regla para cada cambio:** actualizar los archivos, publicar en GitHub (push a `main`) y, si es posible, también el artefacto del sitio.
 
 ## Estructura del repositorio
-- `index.html`: **portada**. Fondo negro liso (#121212), nombre "David / Rodríguez / Levy" en grande y tres burbujas con ícono: Sobre mí → `sobre-mi.html`, Proyectos → `casa-ospina-duarte.html`, Contactos → `contactos.html`. El arquitecto pidió que la portada tenga solo eso.
+- `index.html`: **portada**. Fondo negro liso (#121212), nombre "David / Rodríguez / Levy" en grande y tres burbujas con ícono: Sobre mí → `sobre-mi.html`, Proyectos → `casa-ospina-duarte.html`, Contacto → `contactos.html`. El arquitecto pidió que la portada tenga solo eso.
 - `sobre-mi.html` y `contactos.html`: páginas internas. Estilo común en `estilo.css`. Sobre mí tiene solo la tabla de datos (el arquitecto pidió quitar el texto y el espacio de la foto).
 - Datos: arquitecto de la Pontificia Universidad Javeriana; nació en Bogotá el 21 de enero de 2004. Correo daviderodriguezlevy@gmail.com, teléfono 316 377 7776, Instagram @davidrodriguezlevy.
 - `casa-ospina-duarte.html`: página del proyecto Casa Ospina Duarte. **No se edita a mano.** Se genera así: `cat herramientas/head.html herramientas/app.js > casa-ospina-duarte.html`.
