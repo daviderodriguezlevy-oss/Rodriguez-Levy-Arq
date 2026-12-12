@@ -99,7 +99,7 @@ h2{font-size:11.5px!important;font-weight:600!important;letter-spacing:.14em;tex
 <label class="chk"><input type="checkbox" data-l="cota" checked> Cotas</label>
 <label class="chk"><input type="checkbox" data-l="txt" checked> Textos</label>
 <label class="chk"><input type="checkbox" data-l="rotulo" checked> Marco y rótulo</label>
-<p class="note">Arrastra para desplazarte, rueda o pellizca para acercar, clic derecho o dos dedos para girar e inclinar. Doble clic sobre una lámina para ir a ella.</p>
+<p class="note">Arrastra para desplazarte sobre la lámina y usa la rueda o pellizca para acercar. Con clic derecho o dos dedos puedes inclinar un poco la vista; el giro está limitado para que el plano siempre se lea derecho. Doble clic sobre una lámina para ir a ella.</p>
 </aside>
 <main class="view">
 <div class="wm">Arq. David Rodríguez Levy</div>
@@ -129,7 +129,7 @@ const cv=document.getElementById('c'),cap=document.getElementById('cap');
 const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.setClearColor(0x000000,1);
 const S=new THREE.Scene();
 const CAM=new THREE.PerspectiveCamera(30,1,1,1500);
-const OC=new THREE.MapControls(CAM,cv);OC.enableDamping=true;OC.dampingFactor=0.1;OC.maxPolarAngle=1.25;OC.screenSpacePanning=false;OC.minDistance=3;OC.maxDistance=600;
+const OC=new THREE.MapControls(CAM,cv);OC.enableDamping=true;OC.dampingFactor=0.1;OC.maxPolarAngle=0.6;OC.minPolarAngle=0;OC.minAzimuthAngle=-0.35;OC.maxAzimuthAngle=0.35;OC.screenSpacePanning=false;OC.minDistance=3;OC.maxDistance=600;let BND=null;
 S.add(new THREE.HemisphereLight(0xffffff,0x202833,0.55));
 const sun=new THREE.DirectionalLight(0xffffff,0.75);sun.position.set(-40,90,60);S.add(sun);
 const G={};['base','relieve','mob','piso','luz','redes','cota','txt','rotulo'].forEach(k=>{G[k]=new THREE.Group();S.add(G[k])});
@@ -278,9 +278,9 @@ function setGroup(g,inst){grp=GRP[g]?g:null;const ix=IDX();
   document.getElementById('sheets').innerHTML=ix.map(k=>{const s=SH[k];return `<button class="sh" data-k="${k}"><b>${s.code}</b><span>${s.title.charAt(0)+s.title.slice(1).toLowerCase()}</span></button>`}).join('');
   go(ix[0],inst)}
 function go(i,inst){cur=i;document.querySelectorAll('.sh').forEach(b=>b.classList.toggle('on',+b.dataset.k===i));document.querySelector('#ov button').classList.toggle('on',i<0);
-  if(i<0){const ix=IDX();const x0=Math.min(...ix.map(k=>SH[k].x0)),x1=Math.max(...ix.map(k=>SH[k].x1)),y0=Math.min(...ix.map(k=>SH[k].y0)),y1=Math.max(...ix.map(k=>SH[k].y1));
+  if(i<0){const ix=IDX();const x0=Math.min(...ix.map(k=>SH[k].x0)),x1=Math.max(...ix.map(k=>SH[k].x1)),y0=Math.min(...ix.map(k=>SH[k].y0)),y1=Math.max(...ix.map(k=>SH[k].y1));BND=[x0-3,x1+3,y0-3,y1+3];OC.maxDistance=Math.max(x1-x0,y1-y0)*2.2;
     cap.innerHTML=`<b>${grp?GT[grp][0].toUpperCase():'JUEGO DE PLANOS'}</b><span>${ix.length} láminas</span>`;fly((x0+x1)/2,(y0+y1)/2,x1-x0+10,y1-y0+10,tilt,inst);return}
-  const s=SH[i];cap.innerHTML=`<b>${s.code}</b><span>${s.title.charAt(0)+s.title.slice(1).toLowerCase()}</span>`;
+  const s=SH[i];BND=[s.x0-2,s.x1+2,s.y0-2,s.y1+2];OC.maxDistance=110;cap.innerHTML=`<b>${s.code}</b><span>${s.title.charAt(0)+s.title.slice(1).toLowerCase()}</span>`;
   fly((s.x0+s.x1)/2,(s.y0+s.y1)/2,s.x1-s.x0,s.y1-s.y0,tilt,inst)}
 document.getElementById('ov').addEventListener('click',()=>go(-1));
 document.getElementById('tilt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tilt=+b.dataset.t;document.querySelectorAll('#tilt button').forEach(x=>x.classList.toggle('on',x===b));go(cur)});
@@ -291,7 +291,7 @@ cv.addEventListener('dblclick',e=>{const r=cv.getBoundingClientRect();ray.setFro
 const C=new THREE.EffectComposer(R);C.addPass(new THREE.RenderPass(S,CAM));const bloom=new THREE.UnrealBloomPass(new THREE.Vector2(512,512),0.55,0.35,0.82);C.addPass(bloom);
 function size(){const r=cv.parentElement.getBoundingClientRect();R.setSize(r.width,r.height,false);C.setSize(r.width,r.height);CAM.aspect=r.width/Math.max(1,r.height);CAM.updateProjectionMatrix()}
 let lastW=0;new ResizeObserver(()=>{size();const w=cv.clientWidth;if(SH&&SH.length&&!anim&&Math.abs(w-lastW)>40)go(cur,true);lastW=w}).observe(cv.parentElement);size();
-function loop(n){if(anim)anim(n);OC.update();C.render();requestAnimationFrame(loop)}
+function loop(n){if(anim)anim(n);OC.update();if(BND&&!anim){const t=OC.target,cx=Math.min(BND[1],Math.max(BND[0],t.x)),cz=Math.min(-BND[2],Math.max(-BND[3],t.z)),dx=cx-t.x,dz=cz-t.z;if(dx||dz){t.x+=dx;t.z+=dz;CAM.position.x+=dx;CAM.position.z+=dz}}C.render();requestAnimationFrame(loop)}
 window.__cam=CAM;window.__oc=OC;window.__go=go;window.__G=G;
 fetch('planos.json').then(r=>r.json()).then(d=>{
   SH=d.sheets;sheetsBuild(SH);

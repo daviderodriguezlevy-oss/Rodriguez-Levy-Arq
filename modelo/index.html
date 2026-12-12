@@ -74,6 +74,7 @@ h2{font-size:11.5px!important;font-weight:600!important;letter-spacing:.14em;tex
 </style>
 <script>if(self!==top)document.documentElement.classList.add('emb')</script>
 <style id="simcss">
+.ins{display:block;width:100%;text-align:left;background:rgba(243,236,228,.04);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin:0 0 8px;color:var(--ink);font:inherit;cursor:pointer}.ins:hover{background:rgba(243,236,228,.08)}.ins b{display:block;font-weight:500;font-size:13.5px;margin-bottom:3px}.ins span{display:block;font-size:12.5px;color:var(--mute);line-height:1.45}.ins i{font-style:normal;font-size:11px;letter-spacing:.12em;color:#d9cfc4}
 .simbox{margin-bottom:6px}
 .simgo{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;min-height:46px;border-radius:999px;border:1px solid rgba(243,236,228,.25);background:rgba(243,236,228,.06);color:var(--ink);font:inherit;font-size:14.5px;cursor:pointer;transition:background .2s}
 .simgo:hover{background:rgba(243,236,228,.12)}
@@ -119,6 +120,9 @@ h2{font-size:11.5px!important;font-weight:600!important;letter-spacing:.14em;tex
     <input type="range" id="simT" min="0" max="1" step="1" value="0" aria-label="Hora del día">
     <div class="simrow"><button class="simbtn" id="simPlay" aria-label="Pausar">❚❚</button>
       <div class="seg" id="simSpd"><button data-s="120">×120</button><button data-s="400" class="on">×400</button><button data-s="1200">×1200</button></div></div>
+    <h3 class="simh">Lo que comprueba el diseño</h3>
+    <p class="note" style="margin:0 0 6px;border:0;padding:0">La simulación sirve para comprobar si la distribución responde a cómo vive cada persona de la familia. Toca una idea para verla en el día.</p>
+    <div id="simIns"></div>
     <div id="simPeople"></div>
     <h3 class="simh">Mapa de calor</h3>
     <div class="seg" id="simHeat"><button data-h="now" class="on">Hasta ahora</button><button data-h="day">Día completo</button><button data-h="off">Apagado</button></div>
@@ -257,7 +261,15 @@ function simInit(D){SIM.data=D;const T=document.getElementById('simT');T.min=D.t
   box.querySelectorAll('.pp').forEach(el=>{const i=+el.dataset.i,c=el.querySelector('input');c.addEventListener('change',()=>{D.people[i].on=c.checked;el.classList.toggle('off',!c.checked);SIM.dirty=true;resetAcc()})});
   document.getElementById('simMeet').innerHTML=D.meet.map(m=>`<button class="mt" data-t="${m.t}"><i>${fmt(m.t)}–${fmt(m.t1)}</i>${m.who.length===5?'Toda la familia':m.who.join(', ')}<span>${m.who.map(n=>`<em style="background:${D.people.find(p=>p.name===n).color}"></em>`).join('')}</span></button>`).join('');
   document.querySelectorAll('.mt').forEach(b=>b.addEventListener('click',()=>{setT(+b.dataset.t+60);}));
-  document.getElementById('simNote').textContent='Simulación de un día entre semana con rutinas supuestas a partir de las edades, el trabajo de cada uno y la distribución de la casa. Beatriz hace todo su día en el primer piso: su habitación, su baño, el patio, la cocina y el estar quedan a pocos pasos, sin escaleras.';
+  document.getElementById('simNote').textContent='Simulación de un día entre semana con rutinas supuestas a partir de las edades, el trabajo de cada uno y la distribución de la casa. Las rutas siguen las puertas, pasillos y la escalera reales de los planos.';
+  const by=n=>D.people.find(p=>p.id===n),B=by('beatriz'),A=by('andres');
+  const INS=[
+   {t:8*3600+20*60,h:'Beatriz vive todo su día sin escaleras',d:`Camina ${B.st.dist} m en el día y nunca sube al segundo piso: su habitación con baño y vestier, el patio, la cocina y el estar quedan en el primer piso, a pocos pasos.`},
+   {t:10*3600,h:'La oficina de Andrés queda aparte',d:`Pasa ${String(A.st.top[0][1]).replace('.',',')} h en la oficina del segundo piso, lejos de la cocina y del estar donde la abuela pasa el día: el trabajo y la vida de la casa no se cruzan.`},
+   {t:16*3600+40*60,h:'El patio central es el corazón',d:'En la tarde coinciden ahí Beatriz, Sara y Andrés. La abuela puede acompañar el juego de la niña desde el mismo espacio de luz.'},
+   {t:19*3600+25*60,h:'La cena reúne a los cinco',d:'Cocina, comedor y estar abiertos permiten que toda la familia coincida sin estorbarse; es el único momento del día en que están los cinco juntos.'}];
+  document.getElementById('simIns').innerHTML=INS.map((x,i)=>`<button class="ins" data-i="${i}"><i>${fmt(x.t)}</i><b>${x.h}</b><span>${x.d}</span></button>`).join('');
+  document.querySelectorAll('.ins').forEach(b=>b.addEventListener('click',()=>{setT(INS[+b.dataset.i].t);SIM.play=false;document.getElementById('simPlay').textContent='▶'}));
   T.addEventListener('input',()=>setT(+T.value));resetAcc()}
 const KR=7,KW=(()=>{const a=[];for(let i=-KR;i<=KR;i++)for(let j=-KR;j<=KR;j++)a.push(Math.exp(-(i*i+j*j)/(2*3.2*3.2)));return a})();
 function resetAcc(){if(!SIM.data)return;SIM.data.people.forEach(p=>{p.acc[1].fill(0);p.acc[2].fill(0)});SIM.accT=SIM.data.t0;SIM.dirty=true}

@@ -22,7 +22,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..600&family=Pinyon+Script&display=swap" rel="stylesheet">
 </head>
 <body>
 <style>
@@ -32,14 +32,21 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .top .n{display:flex;gap:clamp(18px,3.4vw,48px)}
 .top .n a{color:#cfc9c1;transition:color .2s}.top .n a:hover{color:#fff}
 .hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:in 2.2s cubic-bezier(.2,.7,.2,1) both}
-@keyframes in{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,13,12,.35),rgba(13,13,12,0) 26%,rgba(13,13,12,0) 52%,rgba(13,13,12,.88))}
-.hero .t{position:absolute;left:var(--pad);bottom:clamp(48px,9vh,96px);z-index:2;animation:up 1.4s .4s cubic-bezier(.2,.7,.2,1) both}
+.scene{position:absolute;left:50%;top:50%;width:max(100vw,calc(max(100svh,560px)*1.7768));aspect-ratio:1672/941;transform:translate(-50%,-50%);z-index:0;animation:in 2.2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes in{from{opacity:0}to{opacity:1}}
+.scene img{position:absolute;left:0;width:100%;display:block;pointer-events:none;user-select:none}
+.scene .bg{top:0;height:100%}
+.scene .fg{bottom:0;height:82.04%;z-index:3}
+.word{position:absolute;left:50%;top:18.5%;z-index:2;margin:0;font-family:Archivo,sans-serif;font-stretch:108%;font-weight:600;color:#f3ece4;font-size:min(17.6vw,calc(max(100svh,560px)*.30));line-height:.8;letter-spacing:-.025em;white-space:nowrap;--tx:-50%;transform:translateX(-50%);animation:sube 1.4s .2s cubic-bezier(.2,.7,.2,1) both}
+.script{position:absolute;left:56%;top:41%;z-index:4;margin:0;font-family:"Pinyon Script",cursive;font-weight:400;color:#fff;font-size:min(10.5vw,calc(max(100svh,560px)*.18));line-height:1;text-shadow:0 4px 30px rgba(0,0,0,.35);animation:sube 1.4s .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes sube{from{opacity:0;transform:translate(var(--tx,0),40px)}to{opacity:1;transform:translate(var(--tx,0),0)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,13,12,.3),rgba(13,13,12,0) 16%,rgba(13,13,12,0) 66%,rgba(13,13,12,.8));pointer-events:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hero .t{position:absolute;left:var(--pad);bottom:clamp(40px,7vh,80px);z-index:2;animation:up 1.4s .8s cubic-bezier(.2,.7,.2,1) both}
 @keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .hero h1{margin:0;font-weight:300;font-size:clamp(52px,7.4vw,108px);line-height:.98;letter-spacing:-.035em}
 .hero h1 span{color:#9d978f}
-.hero .go{position:absolute;right:var(--pad);bottom:clamp(56px,10vh,104px);z-index:2;color:#ece8e2;border-bottom:1px solid rgba(236,232,226,.5);padding:10px 0 6px}
+.hero .go{position:absolute;right:var(--pad);bottom:clamp(40px,7vh,80px);z-index:2;color:#ece8e2;border-bottom:1px solid rgba(236,232,226,.5);padding:10px 0 6px}
 .hero .go:hover{border-color:#ece8e2}
 .sec{padding:clamp(96px,14vw,170px) var(--pad)}
 .rule{height:1px;background:var(--line);margin:0 var(--pad)}
@@ -62,13 +69,19 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .it:hover img{transform:scale(1.03)}
 .it .c{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:16px}
 .it .c span:first-child{font-size:17px;font-weight:400}
+.it .im{position:relative}
+.it .im::after{content:attr(data-cta);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);opacity:0;padding:12px 20px;border-radius:999px;background:rgba(236,232,226,.94);color:#111;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;transition:.35s;white-space:nowrap}
+.it:hover .im::after,.it:focus-visible .im::after{opacity:1;transform:translate(-50%,-50%)}
+.it .cta{display:inline-flex;align-items:center;gap:10px;margin-top:10px;color:var(--ink);border-bottom:1px solid rgba(236,232,226,.35);padding-bottom:4px;transition:border-color .2s,gap .2s}
+.it:hover .cta{border-color:var(--ink);gap:14px}
+.hint{display:flex;align-items:center;gap:10px;color:var(--mute);margin:-20px 0 30px}
 
 .grid.land .it img{aspect-ratio:16/10}
 .grid.land .it .im{background:#000}
 footer{display:flex;justify-content:space-between;gap:20px;padding:56px var(--pad) 64px;border-top:1px solid var(--line)}
 footer a{color:var(--mute);text-decoration:none}
 @media(max-width:900px){.intro{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wide{grid-template-columns:1fr}.wide figure+figure{display:none}}
-@media(max-width:600px){.top .n{display:none}.grid{grid-template-columns:1fr}.hero .go{left:var(--pad);right:auto;bottom:24px}.hero .t{bottom:84px}.ficha{grid-template-columns:1fr 1fr;gap:28px 20px}}
+@media(max-width:600px){.top .n{display:none}.grid{grid-template-columns:1fr}.hero .go{left:var(--pad);right:auto;bottom:24px}.hero .t{bottom:84px}.script{left:40%;top:38%;font-size:17vw}.word{top:13%}.ficha{grid-template-columns:1fr 1fr;gap:28px 20px}}
 </style>
 <header class="top" id="top">
   <a href="#inicio" class="lbl" style="color:#e9e4dd">Arq. David Rodríguez Levy</a>
@@ -77,8 +90,14 @@ footer a{color:var(--mute);text-decoration:none}
 </header>
 <main>
 <section class="hero" id="inicio">
-  <img class="ph" src="img/fondo.jpg" alt="Fachada principal de la Casa Ospina Duarte al atardecer, con el antejardín, la reja y el parqueadero">
-  <div class="t"><p class="lbl" style="margin:0 0 22px;color:#cfc9c1">Vivienda unifamiliar · 2026 · Arq. David Rodríguez Levy</p><h1>Casa Ospina<br><span>Duarte</span></h1></div>
+  <div class="scene">
+    <img class="bg" src="img/fondo.jpg" alt="Fachada principal de la Casa Ospina Duarte al atardecer, con el antejardín, la reja y el parqueadero">
+    <p class="word" aria-hidden="true">OSPINA</p>
+    <img class="fg" src="img/frente.webp" alt="" aria-hidden="true">
+    <p class="script" aria-hidden="true">Duarte</p>
+  </div>
+  <h1 class="sr">Casa Ospina Duarte</h1>
+  <div class="t"><p class="lbl" style="margin:0;color:#e2ddd5;line-height:2">Casa Ospina Duarte · Vivienda unifamiliar · 2026<br><span style="color:#b9b3ab">Niza, Bogotá</span></p></div>
   <a class="go lbl" href="#proyecto" style="text-decoration:none">Recorrer la casa ↓</a>
 </section>
 <section class="sec intro" id="proyecto">
@@ -101,6 +120,7 @@ footer a{color:var(--mute);text-decoration:none}
 <section class="sec" id="imagenes">
   <div class="head"><div><span class="lbl">01 — Imágenes</span><h2>La casa en su luz</h2></div><p>Seis álbumes, del exterior a la habitación principal.</p></div>
   <div class="wide"><figure><img class="ph" src="img/zs06.jpg" alt="Comedor y sala abiertos hacia el patio" loading="lazy"></figure><figure><img class="ph" src="img/exterior_balcon.jpg" alt="Balcón del segundo piso" loading="lazy"></figure></div>
+  <p class="hint lbl">Toca un álbum para ver todas sus fotos</p>
   <div class="grid" id="gAlb"></div>
 </section>
 <div class="rule"></div>
@@ -209,11 +229,11 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const flat=a=>a.sub?a.sub.flatMap(flat):a.imgs;
 const nF=n=>n===1?'1 foto':n+' fotos';
 const NODES={};(function idx(list,pre,parent){list.forEach(a=>{const h=pre+'-'+a.id;NODES[h]={a,parent,h};if(a.sub)idx(a.sub,h,NODES[h])})})(ALBUMS,'imagenes',null);
-const card=(h,img,t,m,alt)=>`<a class="it" href="#${esc(h)}"><div class="im"><img class="ph" src="${esc(img)}" alt="${esc(alt||'')}" loading="lazy"></div><div class="c"><span>${esc(t)}</span><span class="lbl">${esc(m)}</span></div></a>`;
-const albCard=(a,h)=>{const im=flat(a);return card(h,'img/'+im[0].f+'.jpg',a.t,a.sub?`${a.sub.length} álbumes`:nF(im.length),im[0].t)};
+const card=(h,img,t,m,alt,cta)=>`<a class="it" href="#${esc(h)}"><div class="im" data-cta="${esc(cta)}"><img class="ph" src="${esc(img)}" alt="${esc(alt||'')}" loading="lazy"></div><div class="c"><span>${esc(t)}</span><span class="lbl">${esc(m)}</span></div><span class="cta lbl">${esc(cta)} →</span></a>`;
+const albCard=(a,h)=>{const im=flat(a);return card(h,'img/'+im[0].f+'.jpg',a.t,a.sub?`${a.sub.length} álbumes · ${nF(im.length)}`:nF(im.length),im[0].t,a.sub?'Ver álbumes':'Ver álbum')};
 document.getElementById('gAlb').innerHTML=ALBUMS.map(a=>albCard(a,'imagenes-'+a.id)).join('');
-document.getElementById('gPl').innerHTML=PLANS.map(p=>card(p.h,p.img,p.t,p.n,p.d)).join('');
-document.getElementById('gMo').innerHTML=MODS.map(p=>card(p.h,p.img,p.t,p.n,p.d)).join('');
+document.getElementById('gPl').innerHTML=PLANS.map(p=>card(p.h,p.img,p.t,p.n,p.d,'Ver planos')).join('');
+document.getElementById('gMo').innerHTML=MODS.map(p=>card(p.h,p.img,p.t,p.n,p.d,'Abrir modelo')).join('');
 // barra superior
 const top=document.getElementById('top');const onS=()=>top.classList.toggle('solid',scrollY>window.innerHeight*.6);addEventListener('scroll',onS,{passive:true});onS();
 // capa a pantalla completa
