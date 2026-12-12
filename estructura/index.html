@@ -80,13 +80,13 @@ h2{font-size:11.5px!important;font-weight:600!important;letter-spacing:.14em;tex
 .wm{position:absolute;right:16px;top:14px;z-index:3;pointer-events:none;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(243,238,230,.72);display:flex;align-items:center;gap:10px}
 .wm::before{content:"";width:22px;height:1px;background:rgba(243,238,230,.6)}#info{position:absolute;left:16px;bottom:56px;z-index:4;width:min(380px,calc(100% - 32px));background:rgba(17,15,13,.86);border:1px solid rgba(243,236,228,.14);border-radius:14px;padding:16px 18px 14px;color:#d9cfc4;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 12px 40px rgba(0,0,0,.5);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .25s,transform .25s}
 #info.on{opacity:1;transform:none;pointer-events:auto}
-#info .k{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#9b9086;margin-bottom:6px;padding-right:24px}
+#info .k{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#6fd3ff;margin-bottom:6px;padding-right:24px}
 #info h3{margin:0 0 8px;font-size:17px;font-weight:500;color:#f3ece4;letter-spacing:-.01em}
 #info .fn{margin:0 0 10px;font-size:13.5px;line-height:1.5;color:#e4dbd1}
 #info .sp{margin:0;padding-top:9px;border-top:1px solid rgba(243,236,228,.1);font-size:12.5px;line-height:1.45;color:#9b9086}
 #info button{position:absolute;right:10px;top:8px;background:none;border:0;color:#9b9086;font-size:22px;line-height:1;cursor:pointer;padding:4px 6px}
 #info button:hover{color:#f3ece4}
-.lay.sel{background:rgba(243,236,228,.08);border-radius:8px}.lay.sel b{color:#f6e7d2}
+.lay.sel{background:rgba(243,236,228,.08);border-radius:8px}.lay.sel b{color:#7fdcff}.lay.sel .sw{box-shadow:0 0 0 2px #38c8ff,0 0 12px #38c8ff}
 @media(max-width:800px){#info{bottom:12px}}
 </style>
 <div class="app">
@@ -221,13 +221,15 @@ cv.addEventListener('pointerup',e=>{if(!pd)return;const mv2=Math.hypot(e.clientX
 // seleccion: resalta todos los elementos del mismo tipo
 const info=document.getElementById('info');let sel=null,pulse=0;
 const fmt=n=>n.toLocaleString('es-CO',{maximumFractionDigits:0});
-function setSel(def){sel=def;const eOn=document.getElementById('edges').checked;
+const selEdge=new THREE.LineBasicMaterial({color:0x9fe8ff,transparent:true,opacity:0.95,clippingPlanes:clip});
+function setSel(def){sel=def;const eOn=document.getElementById('edges').checked;edgeMat.opacity=def?0.1:0.45;
   T.forEach(t=>{const g=G[t.k];if(!g)return;const me=g.children[0],m=me.material;
     if(!m.userData.o)m.userData.o={c:m.color.clone(),op:m.opacity,tr:m.transparent,dw:m.depthWrite};const o=m.userData.o;
-    const e=g.children[1];
+    const e=g.children[1];if(e&&!e.userData.m)e.userData.m=e.material;
+    if(e)e.material=(def&&t===def)?selEdge:e.userData.m;
     if(!def){m.color.copy(o.c);m.opacity=o.op;m.transparent=o.tr;m.depthWrite=o.dw;if(m.emissive)m.emissive.setRGB(0,0,0);if(e)e.visible=e.material===edgeMat?eOn:true}
-    else if(t===def){g.visible=true;m.color.set('#f6e7d2');m.opacity=o.op<1?0.92:1;m.transparent=o.op<1;m.depthWrite=true;if(m.emissive)m.emissive.set('#4a3422');if(e)e.visible=true}
-    else{m.color.copy(o.c);m.transparent=true;m.opacity=Math.min(o.op,0.09);m.depthWrite=false;if(m.emissive)m.emissive.setRGB(0,0,0);if(e)e.visible=false}
+    else if(t===def){g.visible=true;m.color.set('#38c8ff');m.opacity=o.op<1?0.9:1;m.transparent=o.op<1;m.depthWrite=true;if(m.emissive)m.emissive.set('#0a5a8c');if(e)e.visible=true}
+    else{m.color.copy(o.c).multiplyScalar(0.32);m.transparent=true;m.opacity=o.op*0.7;m.depthWrite=o.dw;if(m.emissive)m.emissive.setRGB(0,0,0);if(e)e.visible=e.material===edgeMat?eOn:true}
     m.needsUpdate=true});
   box.querySelectorAll('.lay').forEach(el=>{el.classList.toggle('sel',!!def&&el.dataset.k===def.k);if(def&&el.dataset.k===def.k){el.classList.remove('off');el.querySelector('input').checked=true}});
   if(!def){info.classList.remove('on');return}
@@ -239,7 +241,7 @@ const C=new THREE.EffectComposer(R);C.addPass(new THREE.RenderPass(S,CAM));C.add
 function size(){const r=cv.parentElement.getBoundingClientRect();R.setSize(r.width,r.height,false);C.setSize(r.width,r.height);CAM.aspect=r.width/Math.max(1,r.height);CAM.updateProjectionMatrix()}
 new ResizeObserver(size).observe(cv.parentElement);
 go('iso',true);size();
-function loop(n){if(anim)anim(n);ex+=(exT-ex)*0.12;LV.cim.position.y=-3*ex;LV.cub.position.y=3*ex;LV.ent.position.y=1.2*ex;if(sel&&G[sel.k]){pulse+=0.05;const m=G[sel.k].children[0].material;if(m.emissive)m.emissive.setRGB(.2+.12*Math.sin(pulse),.14+.08*Math.sin(pulse),.08+.05*Math.sin(pulse))}OC.update();C.render();requestAnimationFrame(loop)}
+function loop(n){if(anim)anim(n);ex+=(exT-ex)*0.12;LV.cim.position.y=-3*ex;LV.cub.position.y=3*ex;LV.ent.position.y=1.2*ex;if(sel&&G[sel.k]){pulse+=0.05;const m=G[sel.k].children[0].material;if(m.emissive)m.emissive.setRGB(.02+.02*Math.sin(pulse),.3+.14*Math.sin(pulse),.55+.2*Math.sin(pulse));selEdge.opacity=.75+.2*Math.sin(pulse)}OC.update();C.render();requestAnimationFrame(loop)}
 window.__cam=CAM;window.__oc=OC;window.__G=G;window.__ex=v=>{exT=v;ex=v};
 fetch('estructura.json').then(r=>r.json()).then(d=>{build(d);document.getElementById('load').remove()}).catch(e=>{document.getElementById('load').textContent='No se pudo cargar la estructura.';console.error(e)});
 requestAnimationFrame(loop);
