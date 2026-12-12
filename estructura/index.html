@@ -89,6 +89,26 @@ h2{font-size:11.5px!important;font-weight:600!important;letter-spacing:.14em;tex
 .lay.sel{background:rgba(243,236,228,.08);border-radius:8px}.lay.sel b{color:#7fdcff}.lay.sel .sw{box-shadow:0 0 0 2px #38c8ff,0 0 12px #38c8ff}
 @media(max-width:800px){#info{bottom:12px}}
 </style>
+<style id="sw2">
+input[type=checkbox]{-webkit-appearance:none;appearance:none;flex:none;width:34px;height:20px;margin:0;border-radius:999px;background:rgba(243,236,228,.13);position:relative;cursor:pointer;transition:background .2s;accent-color:auto}
+input[type=checkbox]::after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#7d746b;transition:transform .22s cubic-bezier(.3,.7,.3,1),background .2s}
+input[type=checkbox]:checked{background:#e9e1d6}
+input[type=checkbox]:checked::after{transform:translateX(14px);background:#151311}
+input[type=checkbox]:focus-visible{outline:2px solid #e9e1d6;outline-offset:2px}
+.lay,.net,.chk{display:flex!important;align-items:center;gap:14px;padding:11px 2px!important;margin:0!important;border-radius:0!important;border-bottom:1px solid rgba(243,236,228,.07);background:none!important;cursor:pointer;user-select:none}
+.chk{flex-direction:row-reverse;justify-content:space-between;font-size:14.5px;color:#f3ece4}
+.lay:focus-within,.net:focus-within{outline:none!important}
+.tx,.net>div{flex:1;min-width:0;display:block}
+.tx b,.net>div>b{display:block;font-size:14.5px!important;font-weight:400!important;color:#f3ece4;transition:color .2s}
+.ds,.net>div>span{display:block;font-size:12px!important;color:#8a8076!important;line-height:1.35!important;margin-top:2px}
+.lay.off,.net.off{opacity:1!important}.lay.off b,.net.off b{color:#7d746b}
+.lay>.sw{display:none}
+.net>.sw{width:8px!important;height:8px!important;border-radius:50%!important;margin:0!important;flex:none}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:9px;vertical-align:1px}
+details.more{margin-top:14px}details.more summary{list-style:none;cursor:pointer;font-size:12.5px;color:#9b9086;padding:8px 0;letter-spacing:.02em}
+details.more summary::-webkit-details-marker{display:none}details.more summary::before{content:"+";display:inline-block;width:16px;color:#b8b1a7}
+details.more[open] summary::before{content:"−"}
+</style>
 <div class="app">
 <aside class="side">
 <div class="mark"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 14L15 4l12 10"/><path d="M6 12v14h18V12"/><path d="M12 26v-7h6v7"/></svg><span>Arq. David Rodríguez Levy<small>Casa Ospina Duarte</small></span></div>
@@ -105,7 +125,7 @@ h2{font-size:11.5px!important;font-weight:600!important;letter-spacing:.14em;tex
 <label class="chk"><input type="checkbox" id="explode"> Separar los niveles</label>
 <label class="chk"><input type="checkbox" id="edges" checked> Aristas claras</label>
 <label class="chk"><input type="checkbox" id="spin"> Girar solo</label>
-<p class="note">Toca o haz clic en un elemento para resaltar todos los de su tipo y ver qué es y para qué sirve. Toca el vacío para volver. Arrastra para girar, rueda o pellizca para acercar, clic derecho o dos dedos para desplazar. Diseño estructural preliminar según NSR-10, sujeto a revisión de un ingeniero.</p>
+<p class="note">Toca un elemento en el modelo, o su nombre en la lista, para resaltar todos los de su tipo y ver qué es y para qué sirve. Toca el vacío para volver. Arrastra para girar, rueda o pellizca para acercar, clic derecho o dos dedos para desplazar. Diseño estructural preliminar según NSR-10, sujeto a revisión de un ingeniero.</p>
 </aside>
 <main class="view">
 <div class="wm">Arq. David Rodríguez Levy</div>
@@ -128,27 +148,27 @@ h2{font-size:11.5px!important;font-weight:600!important;letter-spacing:.14em;tex
 <script>
 {
 const T=[
- {k:'zap',t:'Zapatas',c:'#8c8c8c',lv:'cim',i:['Z-1 Zapata aislada','1,40 × 1,40 × 0,40 m · desplante a −1,10 m · parrilla Nº5 c/0,15 en ambas direcciones · 26 und (dimensiones a confirmar con el estudio de suelos)']},
- {k:'solado',t:'Solados',c:'#4a4a4a',lv:'cim',i:['Solado de limpieza','e = 0,05 m · concreto 14 MPa, bajo cada zapata']},
- {k:'dado',t:'Pedestales',c:'#a3a3a3',lv:'cim',i:['D-1 Pedestal','0,80 × 0,80 × 0,60 m · 8 Nº5, E Nº3 c/0,10 · une la zapata con la columna y las vigas de cimentación · 26 und']},
- {k:'vc',t:'Vigas de cimentación',c:'#aab6c3',lv:'cim',i:['VC-1 Viga de cimentación','0,40 × 0,50 m · 3 Nº5 sup. + 3 Nº5 inf. · E Nº3 c/0,15']},
- {k:'contrapiso',t:'Contrapiso',c:'#2a333e',lv:'cim',op:0.55,i:['Contrapiso','e = 0,10 m con malla electrosoldada sobre recebo compactado']},
- {k:'vc2',t:'Vigas de cimentación zona de ropas',c:'#c2ccd6',lv:'cim',i:['VC-2 Viga de cimentación (zona de ropas)','0,25 × 0,30 m · 4 Nº4, E Nº3 c/0,15 · anclada a la VC-1 del eje 1 con 2 Nº4 L = 0,60']},
- {k:'contrapiso2',t:'Contrapiso zona de ropas',c:'#2a333e',lv:'cim',op:0.55,i:['Contrapiso zona de ropas','e = 0,10 m con malla electrosoldada · NPT -0,03']},
- {k:'col',t:'Columnas',c:'#f3f6f9',lv:'col',i:['C-1 Columna','0,30 × 0,30 m · 8 Nº5 · 26 und, desde el dado hasta la cubierta']},
- {k:'col2',t:'Columnetas zona de ropas',c:'#bdb7ae',lv:'col',i:['C-2 Columneta de confinamiento','0,15 × 0,15 m · 4 Nº3, E Nº2 c/0,10 · 4 und (zona de ropas)']},
- {k:'ve',t:'Vigas de entrepiso',c:'#cdd6e0',lv:'ent',i:['VE-1 Viga de entrepiso','0,30 × 0,40 m · 3 Nº5 sup. + 3 Nº5 inf. · N +2,90']},
- {k:'vb',t:'Vigas brochales (escalera)',c:'#e6edf4',lv:'ent',i:['VB-1 Viga brochal','0,30 × 0,40 m · bordea el vacío de la escalera, en reemplazo de la VE-1 del eje D · 3 Nº5 sup. + 3 Nº5 inf. · N +2,90']},
- {k:'losa',t:'Losa de entrepiso',c:'#4a5563',lv:'ent',op:0.8,i:['LM-1 Losa maciza','e = 0,20 m · inferior Nº4 c/0,20 en ambas direcciones']},
- {k:'escalera_p',t:'Escalera principal',c:'#c3ccd6',lv:'ent',i:['ESC-1 Escalera en losa (en U)','Losa e = 0,15 m · 2 tramos de 0,90 m · 18 contrapasos de 0,16 m y huellas de 0,30 m · descanso a N +1,45 · altura libre ≥ 2,10 m · longitudinal Nº4 c/0,15, transversal Nº3 c/0,20']},
- {k:'escalera',t:'Escalones 2do piso',c:'#8d98a5',lv:'ent',i:['Escalones del 2do piso','Concreto, hacia la habitación principal (N +3,20) y la oficina (N +3,80)']},
- {k:'va',t:'Vigas de amarre',c:'#dfe6ee',lv:'cub',i:['VA-1 Viga de amarre','0,25 × 0,30 m · 4 Nº4, E Nº3 c/0,15 · sigue la pendiente']},
- {k:'vcu',t:'Viga cumbrera',c:'#ffffff',lv:'cub',i:['VCU-1 Viga cumbrera','0,25 × 0,30 m · 4 Nº4, E Nº3 c/0,15']},
- {k:'correa',t:'Correas metálicas',c:'#cfcfcf',lv:'cub',glow:1,i:['Correas','Perfil PHR C 100 × 50 × 2,0 mm c/0,80 m · anticorrosivo y esmalte']},
- {k:'va2',t:'Vigas de amarre zona de ropas',c:'#bdb7ae',lv:'cub',i:['VA-2 Viga de amarre (zona de ropas)','0,15 × 0,20 m · 4 Nº3, E Nº2 c/0,15 · N +2,42 a +2,68']},
- {k:'pa1',t:'Perfiles cubierta zona de ropas',c:'#9fb4c8',lv:'cub',i:['PA-1 Perfil de aluminio','Tubular 100 × 50 mm c/1,05–1,15 m · policarbonato alveolar 10 mm, P = 11 %']},
- {k:'teja',t:'Teja (transparente)',c:'#5b6b7d',lv:'cub',op:0.16,i:['Cubierta','Teja de barro sobre manto asfáltico y tablero · pendiente 30 %']},
- {k:'muros',t:'Muros (fantasma)',c:'#3a4654',lv:'x',op:0.12,off:1,i:['Mampostería','Muros divisorios no estructurales, con junta contra la estructura']}];
+ {k:'zap',d:'Base de cada columna, a −1,10 m',t:'Zapatas',c:'#8c8c8c',lv:'cim',i:['Z-1 Zapata aislada','1,40 × 1,40 × 0,40 m · desplante a −1,10 m · parrilla Nº5 c/0,15 en ambas direcciones · 26 und (dimensiones a confirmar con el estudio de suelos)']},
+ {k:'solado',d:'Capa de limpieza bajo las zapatas',t:'Solados',c:'#4a4a4a',lv:'cim',i:['Solado de limpieza','e = 0,05 m · concreto 14 MPa, bajo cada zapata']},
+ {k:'dado',d:'Unen la zapata con la columna',t:'Pedestales',c:'#a3a3a3',lv:'cim',i:['D-1 Pedestal','0,80 × 0,80 × 0,60 m · 8 Nº5, E Nº3 c/0,10 · une la zapata con la columna y las vigas de cimentación · 26 und']},
+ {k:'vc',d:'Amarran las zapatas entre sí',t:'Vigas de cimentación',c:'#aab6c3',lv:'cim',i:['VC-1 Viga de cimentación','0,40 × 0,50 m · 3 Nº5 sup. + 3 Nº5 inf. · E Nº3 c/0,15']},
+ {k:'contrapiso',d:'Piso del primer nivel',t:'Contrapiso',c:'#2a333e',lv:'cim',op:0.55,i:['Contrapiso','e = 0,10 m con malla electrosoldada sobre recebo compactado']},
+ {k:'vc2',d:'Cimentación de la zona de ropas',t:'Vigas de cimentación zona de ropas',c:'#c2ccd6',lv:'cim',i:['VC-2 Viga de cimentación (zona de ropas)','0,25 × 0,30 m · 4 Nº4, E Nº3 c/0,15 · anclada a la VC-1 del eje 1 con 2 Nº4 L = 0,60']},
+ {k:'contrapiso2',d:'Piso de la zona de ropas',t:'Contrapiso zona de ropas',c:'#2a333e',lv:'cim',op:0.55,i:['Contrapiso zona de ropas','e = 0,10 m con malla electrosoldada · NPT -0,03']},
+ {k:'col',d:'Bajan las cargas a la cimentación',t:'Columnas',c:'#f3f6f9',lv:'col',i:['C-1 Columna','0,30 × 0,30 m · 8 Nº5 · 26 und, desde el dado hasta la cubierta']},
+ {k:'col2',d:'Confinan los muros de la zona de ropas',t:'Columnetas zona de ropas',c:'#bdb7ae',lv:'col',i:['C-2 Columneta de confinamiento','0,15 × 0,15 m · 4 Nº3, E Nº2 c/0,10 · 4 und (zona de ropas)']},
+ {k:'ve',d:'Sostienen la losa del segundo piso',t:'Vigas de entrepiso',c:'#cdd6e0',lv:'ent',i:['VE-1 Viga de entrepiso','0,30 × 0,40 m · 3 Nº5 sup. + 3 Nº5 inf. · N +2,90']},
+ {k:'vb',d:'Bordean el hueco de la escalera',t:'Vigas brochales (escalera)',c:'#e6edf4',lv:'ent',i:['VB-1 Viga brochal','0,30 × 0,40 m · bordea el vacío de la escalera, en reemplazo de la VE-1 del eje D · 3 Nº5 sup. + 3 Nº5 inf. · N +2,90']},
+ {k:'losa',d:'Piso del segundo nivel, 20 cm',t:'Losa de entrepiso',c:'#4a5563',lv:'ent',op:0.8,i:['LM-1 Losa maciza','e = 0,20 m · inferior Nº4 c/0,20 en ambas direcciones']},
+ {k:'escalera_p',d:'Losa en U entre los dos pisos',t:'Escalera principal',c:'#c3ccd6',lv:'ent',i:['ESC-1 Escalera en losa (en U)','Losa e = 0,15 m · 2 tramos de 0,90 m · 18 contrapasos de 0,16 m y huellas de 0,30 m · descanso a N +1,45 · altura libre ≥ 2,10 m · longitudinal Nº4 c/0,15, transversal Nº3 c/0,20']},
+ {k:'escalera',d:'Cambios de nivel del segundo piso',t:'Escalones 2do piso',c:'#8d98a5',lv:'ent',i:['Escalones del 2do piso','Concreto, hacia la habitación principal (N +3,20) y la oficina (N +3,80)']},
+ {k:'va',d:'Coronan los muros y siguen la pendiente',t:'Vigas de amarre',c:'#dfe6ee',lv:'cub',i:['VA-1 Viga de amarre','0,25 × 0,30 m · 4 Nº4, E Nº3 c/0,15 · sigue la pendiente']},
+ {k:'vcu',d:'La línea más alta del techo',t:'Viga cumbrera',c:'#ffffff',lv:'cub',i:['VCU-1 Viga cumbrera','0,25 × 0,30 m · 4 Nº4, E Nº3 c/0,15']},
+ {k:'correa',d:'Perfiles metálicos bajo la teja',t:'Correas metálicas',c:'#cfcfcf',lv:'cub',glow:1,i:['Correas','Perfil PHR C 100 × 50 × 2,0 mm c/0,80 m · anticorrosivo y esmalte']},
+ {k:'va2',d:'Coronan los muros de la zona de ropas',t:'Vigas de amarre zona de ropas',c:'#bdb7ae',lv:'cub',i:['VA-2 Viga de amarre (zona de ropas)','0,15 × 0,20 m · 4 Nº3, E Nº2 c/0,15 · N +2,42 a +2,68']},
+ {k:'pa1',d:'Aluminio y policarbonato',t:'Perfiles cubierta zona de ropas',c:'#9fb4c8',lv:'cub',i:['PA-1 Perfil de aluminio','Tubular 100 × 50 mm c/1,05–1,15 m · policarbonato alveolar 10 mm, P = 11 %']},
+ {k:'teja',d:'Teja de barro, se ve transparente',t:'Teja (transparente)',c:'#5b6b7d',lv:'cub',op:0.16,i:['Cubierta','Teja de barro sobre manto asfáltico y tablero · pendiente 30 %']},
+ {k:'muros',d:'Muros divisorios, como referencia',t:'Muros (fantasma)',c:'#3a4654',lv:'x',op:0.12,off:1,i:['Mampostería','Muros divisorios no estructurales, con junta contra la estructura']}];
 const FN={"zap": "Reciben el peso de toda la casa que baja por cada columna y lo reparten sobre un área amplia de suelo, para que el terreno lo soporte sin hundirse. Para una casa de dos pisos bastan zapatas; no hacen falta pilotes.", "solado": "Capa delgada de concreto pobre en el fondo de la excavación. Deja una base limpia y nivelada para armar el acero de la zapata y evita que el concreto se mezcle con la tierra.", "dado": "Une la zapata con la columna. Sube la base de la columna hasta el nivel de las vigas de cimentación y le pasa la carga a la zapata.", "vc": "Amarran las zapatas entre sí para que toda la cimentación trabaje como un solo conjunto. Evitan que una columna se asiente más que otra, ayudan frente al sismo y sobre ellas se apoyan los muros del primer piso.", "contrapiso": "Placa de concreto sobre el terreno que forma el piso del primer nivel. Aísla de la humedad del suelo y recibe el acabado del piso.", "vc2": "Vigas pequeñas que cimientan la zona de ropas, una construcción liviana adosada a la casa, y la amarran a la cimentación principal.", "contrapiso2": "Placa de piso de la zona de ropas, un poco más baja que el resto de la casa para que el agua no pase hacia adentro.", "col": "Llevan el peso de la cubierta y del entrepiso hasta la cimentación. Junto con las vigas forman los pórticos que sostienen la casa y resisten el sismo.", "col2": "Confinan los muros de la zona de ropas para que no se agrieten ni se vuelquen. Allí no hacen falta columnas grandes porque la cubierta es liviana.", "ve": "Reciben el peso de la losa del segundo piso y lo llevan a las columnas. Amarran las columnas a media altura y completan los pórticos resistentes al sismo.", "vb": "Bordean el hueco de la escalera. Como ahí no hay losa, recogen las cargas del borde del vacío y las pasan a las vigas y columnas vecinas.", "losa": "Placa de concreto que es el piso del segundo nivel y el techo del primero. Reparte las cargas hacia las vigas y hace que toda la planta se mueva unida durante un sismo.", "escalera_p": "Conecta el primer y el segundo piso: una losa inclinada en dos tramos con un descanso a media altura, apoyada abajo en la cimentación y arriba en las vigas brochales.", "escalera": "Escalones que salvan las diferencias de nivel dentro del segundo piso, hacia la habitación principal y la oficina.", "va": "Coronan muros y columnas en la parte alta y siguen la pendiente del techo. Amarran todo el último nivel y sirven de apoyo a la estructura de la cubierta.", "vcu": "Viga en el punto más alto del techo, donde se encuentran las dos aguas. Recibe las correas de ambos lados y marca la línea de la cumbrera.", "correa": "Perfiles metálicos livianos que van de viga a viga y sostienen el tablero y la teja. Reparten el peso del techo hacia las vigas de amarre y la cumbrera.", "va2": "Coronan los muros de la zona de ropas y reciben su cubierta liviana.", "pa1": "Estructura de aluminio que sostiene las láminas de policarbonato de la zona de ropas y deja pasar la luz natural."};
 const cv=document.getElementById('c'),tip=document.getElementById('tip');
 const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.localClippingEnabled=true;R.setClearColor(0x0a0a0a,1);
@@ -191,8 +211,11 @@ function build(d){
 // panel
 const box=document.getElementById('lays');
 const sect={cim:'Cimentación',col:'Columnas',ent:'Entrepiso',cub:'Cubierta',x:'Contexto'};let last='';
-box.innerHTML=T.map(l=>{const h=l.lv!==last?`<h2>${sect[l.lv]}</h2>`:'';last=l.lv;return h+`<label class="lay${l.off?' off':''}" data-k="${l.k}"><i class="sw" style="background:${l.c}"></i><b>${l.t}</b><input type="checkbox"${l.off?'':' checked'} aria-label="${l.t}"></label>`}).join('');
-box.querySelectorAll('.lay').forEach(el=>{const i=el.querySelector('input');i.addEventListener('change',()=>{if(G[el.dataset.k])G[el.dataset.k].visible=i.checked;el.classList.toggle('off',!i.checked)})});
+const MORE=['solado','contrapiso2','vc2','col2','va2','pa1','escalera','muros'];
+const row=l=>`<div class="lay${l.off?' off':''}" data-k="${l.k}"><span class="tx" role="button" tabindex="0" title="Resaltar en el modelo"><b><i class="dot" style="background:${l.c}"></i>${l.t}</b><span class="ds">${l.d}</span></span><input type="checkbox"${l.off?'':' checked'} aria-label="Mostrar ${l.t}"></div>`;
+box.innerHTML=T.filter(l=>!MORE.includes(l.k)).map(l=>{const h=l.lv!==last?`<h2>${sect[l.lv]}</h2>`:'';last=l.lv;return h+row(l)}).join('')+`<details class="more"><summary>Más capas · zona de ropas y detalles</summary>${T.filter(l=>MORE.includes(l.k)).map(row).join('')}</details>`;
+box.querySelectorAll('.lay').forEach(el=>{const i=el.querySelector('input'),def=T.find(t=>t.k===el.dataset.k);i.addEventListener('change',()=>{if(G[el.dataset.k])G[el.dataset.k].visible=i.checked;el.classList.toggle('off',!i.checked);if(!i.checked&&sel===def)setSel(null)});
+  const tx=el.querySelector('.tx');const go2=()=>{if(def.k==='teja'||def.k==='muros'){i.click();return}setSel(sel===def?null:def)};tx.addEventListener('click',go2);tx.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go2()}})});
 document.getElementById('edges').addEventListener('change',e=>edges.forEach(x=>{if(x.material===edgeMat)x.visible=e.target.checked}));
 const spin=document.getElementById('spin');spin.addEventListener('change',()=>OC.autoRotate=spin.checked);OC.autoRotateSpeed=1.1;
 function seg(id,fn){const el=document.getElementById(id);el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));fn(b.dataset)})}
