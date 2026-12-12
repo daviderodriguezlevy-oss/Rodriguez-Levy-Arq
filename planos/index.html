@@ -313,7 +313,7 @@ function size(){const r=cv.parentElement.getBoundingClientRect();R.setSize(r.wid
 let lastW=0;new ResizeObserver(()=>{size();const w=cv.clientWidth;if(SH&&SH.length&&!anim&&Math.abs(w-lastW)>40)go(cur,true);lastW=w}).observe(cv.parentElement);size();
 function loop(n){if(anim)anim(n);OC.update();if(BND&&!anim){const t=OC.target,cx=Math.min(BND[1],Math.max(BND[0],t.x)),cz=Math.min(-BND[2],Math.max(-BND[3],t.z)),dx=cx-t.x,dz=cz-t.z;if(dx||dz){t.x+=dx;t.z+=dz;CAM.position.x+=dx;CAM.position.z+=dz}}C.render();requestAnimationFrame(loop)}
 window.__cam=CAM;window.__oc=OC;window.__go=go;window.__G=G;
-fetch('planos.json').then(r=>r.json()).then(d=>{
+fetch('planos.json'+location.search).then(r=>r.json()).then(d=>{
   SH=d.sheets;sheetsBuild(SH);
   const box=document.getElementById('sheets');
   box.addEventListener('click',e=>{const b=e.target.closest('.sh');if(b)go(+b.dataset.k)});

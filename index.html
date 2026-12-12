@@ -220,12 +220,12 @@ const ALBUMS=[
   {f:'hp_05',t:'Baño principal con lavamanos doble'}]}];
 {const seen=new Set(),all=[];const walk=a=>a.sub?a.sub.forEach(walk):a.imgs.forEach(i=>{if(!seen.has(i.f)){seen.add(i.f);all.push(i)}});ALBUMS.forEach(walk);
  ALBUMS.push({id:'todas',t:'Todas las imágenes',d:'Todas las fotos del proyecto en un solo lugar, del exterior a la habitación principal.',imgs:all})}
-const PLANS=[{h:'planos-arquitectonicos',t:'Arquitectónicos',n:'4 láminas',d:'Plantas, cubiertas, fachadas y cortes',img:'img/planos_arq.jpg',u:'planos/index.html?v=202612112339#arq'},
- {h:'planos-estructurales',t:'Estructurales',n:'3 láminas',d:'Cimentación, entrepiso y cubierta',img:'img/planos_est.jpg',u:'planos/index.html?v=202612112339#est'},
- {h:'planos-redes',t:'Redes',n:'4 láminas',d:'Hidráulica, sanitaria, eléctrica y gas',img:'img/planos_red.jpg',u:'planos/index.html?v=202612112339#red'}];
-const MODS=[{h:'modelos-casa',t:'Casa completa',n:'Maqueta y simulación',d:'Acrílico esmerilado y un día de la familia',img:'img/mod_casa.jpg',u:'modelo/index.html?v=202612112339'},
- {h:'modelos-estructura',t:'Estructura',n:'Sin pilotes',d:'Zapatas, columnas, vigas y cubierta',img:'img/mod_estr.jpg',u:'estructura/index.html?v=202612112339'},
- {h:'modelos-redes',t:'Redes',n:'6 sistemas',d:'Agua, desagües, electricidad y gas',img:'img/mod_redes.jpg',u:'redes/index.html?v=202612112339'}];
+const PLANS=[{h:'planos-arquitectonicos',t:'Arquitectónicos',n:'4 láminas',d:'Plantas, cubiertas, fachadas y cortes',img:'img/planos_arq.jpg',u:'planos/index.html?v=202612120000#arq'},
+ {h:'planos-estructurales',t:'Estructurales',n:'3 láminas',d:'Cimentación, entrepiso y cubierta',img:'img/planos_est.jpg',u:'planos/index.html?v=202612120000#est'},
+ {h:'planos-redes',t:'Redes',n:'4 láminas',d:'Hidráulica, sanitaria, eléctrica y gas',img:'img/planos_red.jpg',u:'planos/index.html?v=202612120000#red'}];
+const MODS=[{h:'modelos-casa',t:'Casa completa',n:'Maqueta y simulación',d:'Acrílico esmerilado y un día de la familia',img:'img/mod_casa.jpg',u:'modelo/index.html?v=202612120000'},
+ {h:'modelos-estructura',t:'Estructura',n:'Sin pilotes',d:'Zapatas, columnas, vigas y cubierta',img:'img/mod_estr.jpg',u:'estructura/index.html?v=202612120000'},
+ {h:'modelos-redes',t:'Redes',n:'6 sistemas',d:'Agua, desagües, electricidad y gas',img:'img/mod_redes.jpg',u:'redes/index.html?v=202612120000'}];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const flat=a=>a.sub?a.sub.flatMap(flat):a.imgs;
 const nF=n=>n===1?'1 foto':n+' fotos';

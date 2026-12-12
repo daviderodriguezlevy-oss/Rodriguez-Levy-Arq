@@ -266,7 +266,7 @@ new ResizeObserver(size).observe(cv.parentElement);
 go('iso',true);size();
 function loop(n){if(anim)anim(n);ex+=(exT-ex)*0.12;LV.cim.position.y=-3*ex;LV.cub.position.y=3*ex;LV.ent.position.y=1.2*ex;if(sel&&G[sel.k]){pulse+=0.05;const m=G[sel.k].children[0].material;if(m.emissive)m.emissive.setRGB(.02+.02*Math.sin(pulse),.3+.14*Math.sin(pulse),.55+.2*Math.sin(pulse));selEdge.opacity=.75+.2*Math.sin(pulse)}OC.update();C.render();requestAnimationFrame(loop)}
 window.__cam=CAM;window.__oc=OC;window.__G=G;window.__ex=v=>{exT=v;ex=v};
-fetch('estructura.json').then(r=>r.json()).then(d=>{build(d);document.getElementById('load').remove()}).catch(e=>{document.getElementById('load').textContent='No se pudo cargar la estructura.';console.error(e)});
+fetch('estructura.json'+location.search).then(r=>r.json()).then(d=>{build(d);document.getElementById('load').remove()}).catch(e=>{document.getElementById('load').textContent='No se pudo cargar la estructura.';console.error(e)});
 requestAnimationFrame(loop);
 }
 </script>

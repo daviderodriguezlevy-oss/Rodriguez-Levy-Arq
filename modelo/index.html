@@ -328,7 +328,7 @@ function simToggle(on){SIM.on=on;simG.visible=on;document.getElementById('simOn'
   Object.keys(G).forEach(k=>{if(k==='re')return;G[k].traverse(o=>{const m=o.material;if(!m||!m.transparent||o.parent===simG)return;if(m.userData.op0===undefined)m.userData.op0=m.opacity;m.opacity=on?m.userData.op0*(k==='mo'?0.55:0.4):m.userData.op0})});
   edgeMat.opacity=on?0.12:0.22;
   if(SIM.data)SIM.data.people.forEach(p=>p.tag.style.opacity=0);
-  if(on&&!SIM.data){fetch('dia.json').then(r=>r.json()).then(D=>{simInit(D)})}
+  if(on&&!SIM.data){fetch('dia.json'+location.search).then(r=>r.json()).then(D=>{simInit(D)})}
   if(on)go('iso')}
 document.getElementById('simGo').addEventListener('click',()=>simToggle(!SIM.on));
 document.getElementById('simPlay').addEventListener('click',e=>{SIM.play=!SIM.play;if(SIM.play&&SIM.t>=SIM.data.t1)setT(SIM.data.t0);e.currentTarget.textContent=SIM.play?'❚❚':'▶'});
@@ -339,7 +339,7 @@ window.__sim=SIM;window.__simToggle=simToggle;window.__setT=setT;
 let lastN=0;
 function loop(n){const dt=Math.min(0.1,(n-(lastN||n))/1000);lastN=n;simTick(n,dt);if(anim)anim(n);OC.update();C.render();requestAnimationFrame(loop)}
 window.__cam=CAM;window.__oc=OC;
-fetch('modelo.json').then(r=>r.json()).then(d=>{build(d);document.getElementById('load').remove()}).catch(()=>{document.getElementById('load').textContent='No se pudo cargar el modelo.'});
+fetch('modelo.json'+location.search).then(r=>r.json()).then(d=>{build(d);document.getElementById('load').remove()}).catch(()=>{document.getElementById('load').textContent='No se pudo cargar el modelo.'});
 requestAnimationFrame(loop);
 }
 </script>

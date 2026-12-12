@@ -198,7 +198,7 @@ R.setClearColor(0x0a0a0a,1);
 go('iso',true);size();
 function loop(n){if(anim)anim(n);OC.update();C.render();requestAnimationFrame(loop)}
 window.__go=go;window.__cam=CAM;window.__oc=OC;window.__clip=k=>document.querySelector(`#floors [data-f=${k}]`).click();
-fetch('redes.json').then(r=>r.json()).then(d=>{build(d);document.getElementById('load').remove()}).catch(()=>{document.getElementById('load').textContent='No se pudieron cargar las redes.'});
+fetch('redes.json'+location.search).then(r=>r.json()).then(d=>{build(d);document.getElementById('load').remove()}).catch(()=>{document.getElementById('load').textContent='No se pudieron cargar las redes.'});
 requestAnimationFrame(loop);
 }
 </script>
