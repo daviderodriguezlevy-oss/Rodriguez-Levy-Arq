@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modelo 3D casa Ospina Duarte</title>
+<meta name="claude:search" content="Visor 3D interactivo del modelo completo de una casa de dos pisos, sin texturas, en tonos oscuros y mates con aristas claras. Se gira, acerca y se pueden prender o apagar muros, losas, cubierta, ventanas, escaleras, cerramiento y redes luminosas, y cortar por piso. Parecido a una maqueta digital o un modelo BIM en modo oscuro.">
+<style>
+/* VOICE: sobrio y técnico, una maqueta digital nocturna
+   IDEA: la casa como maqueta de cartón negro mate, con aristas de lápiz claro
+   PICTURE: el modelo 3D ocupa casi toda la pantalla; volúmenes grafito, ventanas ahumadas, redes opcionales en neón
+   COLOUR and TYPE: negro azulado profundo, grises grafito por capa, un cian de acento; IBM Plex Sans
+   LAYOUT: panel de capas a la izquierda, visor a la derecha; en móvil el visor arriba */
+:root{color-scheme:dark;--bg:#05080d;--panel:rgba(10,15,22,.94);--ink:#e6edf5;--mute:#8492a3;--line:#1a2532;--acc:#22d3ee}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,200..800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<style>
+.app{display:grid;grid-template-columns:310px minmax(0,1fr);height:100vh}
+.side{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:22px 20px 28px}
+h1{font-size:24px;line-height:1.1;margin:0 0 6px;text-wrap:balance;font-weight:700}
+.sub{color:var(--mute);font-size:14px;margin:0 0 16px}
+h2{font-size:13px;font-weight:700;margin:20px 0 8px;color:var(--mute)}
+.lay{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px;border-radius:10px;cursor:pointer;user-select:none}
+.lay:hover{background:#101a26}
+.sw{width:20px;height:20px;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.lay b{font-size:15px;font-weight:500}
+.lay input{width:18px;height:18px;accent-color:var(--acc)}
+.lay.off{opacity:.45}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:inherit;font-size:14px;padding:9px 12px;min-height:40px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.seg button.on{background:var(--acc);border-color:var(--acc);color:#02131a}
+.seg button:focus-visible,.lay:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+.chk{display:flex;gap:10px;align-items:center;font-size:14px;margin:6px 0;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--acc)}
+.note{font-size:12.5px;color:var(--mute);margin-top:18px;line-height:1.45}
+.view{position:relative}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hud{position:absolute;left:14px;bottom:12px;font-size:12.5px;color:#8fc9dc;background:rgba(4,10,18,.75);border:1px solid #14283a;padding:6px 10px;border-radius:8px;pointer-events:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px}
+@media(max-width:800px){.app{grid-template-columns:1fr;grid-template-rows:58vh auto;height:auto;min-height:100vh}body{overflow:auto}.view{order:-1;height:58vh}.side{border-right:0;border-top:1px solid var(--line)}}
+</style>
+<style id="tema">
+/* Sistema visual común Casa Ospina Duarte: carbón, crema #f3ece4 y gris piedra #b8b1a7; Archivo ligera para títulos, IBM Plex Sans para texto */
+:root{--bg:#0b0a09;--panel:rgba(17,15,13,.8);--ink:#f3ece4;--mute:#9b9086;--line:rgba(243,236,228,.11);--acc:#b8b1a7;--cream:#f3ece4}
+body{color:var(--ink)}
+.side{background:var(--panel);backdrop-filter:blur(18px) saturate(1.1);-webkit-backdrop-filter:blur(18px) saturate(1.1);border-right:1px solid var(--line);border-top-color:var(--line)}
+.mark{display:flex;align-items:center;gap:9px;color:var(--ink);font-size:13px;font-weight:600;line-height:1.1;margin:0 0 22px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.mark svg{width:24px;height:24px;flex:none}.mark small{display:block;font-weight:400;font-style:italic;color:var(--mute)}
+.emb .mark{display:none}
+.kick{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.kick::before{content:"";width:22px;height:2px;background:var(--acc)}
+h1{font-family:Archivo,"IBM Plex Sans",sans-serif;font-stretch:100%;font-weight:400;font-size:26px;letter-spacing:-.02em;line-height:1.1;text-shadow:none!important}
+h2{font-size:11.5px!important;font-weight:600!important;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)!important;margin-top:24px!important}
+.sub{color:var(--mute)}
+.seg button{border-radius:999px;border-color:rgba(243,236,228,.16);color:var(--ink);padding:9px 14px}
+.seg button:hover{border-color:rgba(243,236,228,.4)}
+.seg button.on{background:var(--cream)!important;border-color:var(--cream)!important;color:#15120f!important;box-shadow:none!important}
+.sh{border-radius:12px}.sh:hover,.lay:hover,.net:hover{background:rgba(243,236,228,.06)}
+.sh span{color:#c9bfb4}.sh.on{background:var(--cream);color:#15120f}.sh.on b{color:#6f685f}.sh.on span{color:#4a4038}
+.chk input,.lay input,.net input{accent-color:var(--acc)}
+:focus-visible,.seg button:focus-visible,.sh:focus-visible,.lay:focus-within,.net:focus-within{outline:2px solid var(--acc)!important;outline-offset:2px}
+.note{color:var(--mute)}
+.hud,.lvl,#tip{background:rgba(17,15,13,.82)!important;border:1px solid rgba(243,236,228,.14)!important;color:#d9cfc4!important;border-radius:999px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#tip{border-radius:12px}#tip span{color:#b5aa9e!important}
+.cap b{color:var(--acc)!important;font-size:11.5px!important;font-weight:600;letter-spacing:.16em!important;text-transform:uppercase}
+.cap span{font-family:Archivo,"IBM Plex Sans",sans-serif;font-stretch:100%;font-weight:400!important;font-size:22px!important;letter-spacing:-.01em}
+#load{color:var(--mute)}
+</style>
+<script>if(self!==top)document.documentElement.classList.add('emb')</script>
+<style id="simcss">
+.simbox{margin-bottom:6px}
+.simgo{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;min-height:46px;border-radius:999px;border:1px solid rgba(243,236,228,.25);background:rgba(243,236,228,.06);color:var(--ink);font:inherit;font-size:14.5px;cursor:pointer;transition:background .2s}
+.simgo:hover{background:rgba(243,236,228,.12)}
+.simgo.on{background:var(--cream,#f3ece4);color:#15120f;border-color:transparent}
+.clock{display:flex;align-items:baseline;gap:10px;margin:16px 0 6px}
+.clock b{font-family:Archivo,"IBM Plex Sans",sans-serif;font-weight:300;font-size:40px;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
+.clock span{color:var(--mute);font-size:13px}
+#simT{width:100%;accent-color:#f3ece4;margin:4px 0 10px}
+.simrow{display:flex;gap:8px;align-items:center;margin-bottom:14px}
+.simbtn{min-width:44px;min-height:40px;border-radius:999px;border:1px solid rgba(243,236,228,.2);background:transparent;color:var(--ink);cursor:pointer;font:inherit}
+.simrow .seg{flex:1}
+.pp{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:start;padding:10px 8px;border-top:1px solid var(--line);cursor:pointer}
+.pp .dot{width:12px;height:12px;border-radius:50%;margin-top:5px;box-shadow:0 0 10px currentColor}
+.pp b{font-weight:500;font-size:14.5px}.pp b small{font-weight:400;color:var(--mute);margin-left:6px;font-size:12.5px}
+.pp .r{font-size:12.5px;color:var(--mute);line-height:1.4}
+.pp .now{font-size:12.5px;color:#d9cfc4;margin-top:2px}
+.pp .tp{font-size:11.5px;color:var(--mute);margin-top:4px;line-height:1.45}
+.pp input{margin-top:4px}
+.pp.off{opacity:.42}
+.simh{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:20px 0 8px}
+.mt{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:9px 2px;color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+.mt:hover{background:rgba(243,236,228,.05)}
+.mt i{font-style:normal;color:var(--mute);margin-right:8px;font-variant-numeric:tabular-nums}
+.mt span{display:inline-flex;gap:3px;margin-left:6px;vertical-align:middle}.mt span em{width:8px;height:8px;border-radius:50%;display:inline-block}
+.tag3{position:absolute;pointer-events:none;transform:translate(-50%,-140%);font-size:12px;font-weight:500;color:#15120f;padding:3px 8px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.5);transition:opacity .3s}
+.tag3 small{font-weight:400;opacity:.75;margin-left:4px}
+</style>
+<style id="credcss">.cred{font-size:12.5px;color:var(--mute);margin:-4px 0 14px;letter-spacing:.01em}.cred b{color:var(--ink);font-weight:500}
+.wm{position:absolute;right:16px;top:14px;z-index:3;pointer-events:none;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(243,238,230,.72);display:flex;align-items:center;gap:10px}
+.wm::before{content:"";width:22px;height:1px;background:rgba(243,238,230,.6)}</style>
+<div class="app">
+<aside class="side">
+<div class="mark"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 14L15 4l12 10"/><path d="M6 12v14h18V12"/><path d="M12 26v-7h6v7"/></svg><span>Arq. David Rodríguez Levy<small>Casa Ospina Duarte</small></span></div>
+<p class="kick">03 · Modelos 3D</p>
+<h1>Modelo 3D completo</h1>
+<p class="sub">Vivienda Ospina Duarte, Niza (Bogotá). Maqueta en acrílico esmerilado: muros, losas y cubierta translúcidos, con el mobiliario por dentro.</p>
+<p class="cred">Diseño arquitectónico: <b>Arq. David Rodríguez Levy</b></p>
+<h2>Un día en la casa</h2>
+<div class="simbox" id="simbox">
+  <button class="simgo" id="simGo"><span id="simGoI">▶</span> <span id="simGoT">Simular un día</span></button>
+  <div id="simOn" hidden>
+    <div class="clock"><b id="simClk">05:30</b><span id="simDay">madrugada</span></div>
+    <input type="range" id="simT" min="0" max="1" step="1" value="0" aria-label="Hora del día">
+    <div class="simrow"><button class="simbtn" id="simPlay" aria-label="Pausar">❚❚</button>
+      <div class="seg" id="simSpd"><button data-s="120">×120</button><button data-s="400" class="on">×400</button><button data-s="1200">×1200</button></div></div>
+    <div id="simPeople"></div>
+    <h3 class="simh">Mapa de calor</h3>
+    <div class="seg" id="simHeat"><button data-h="now" class="on">Hasta ahora</button><button data-h="day">Día completo</button><button data-h="off">Apagado</button></div>
+    <h3 class="simh">Momentos juntos</h3>
+    <div id="simMeet"></div>
+    <p class="note" id="simNote"></p>
+  </div>
+</div>
+<h2>Capas</h2>
+<div id="lays"></div>
+<h2>Piso</h2>
+<div class="seg" id="floors"><button data-f="all" class="on">Toda la casa</button><button data-f="p1">Solo 1.er piso</button><button data-f="p2">Hasta 2.º piso sin cubierta</button></div>
+<h2>Vista</h2>
+<div class="seg" id="views"><button data-v="iso" class="on">3D</button><button data-v="back">Posterior</button><button data-v="top">Planta</button><button data-v="front">Fachada</button><button data-v="side">Lateral</button></div>
+<h2>Estilo</h2>
+<label class="chk"><input type="checkbox" id="edges" checked> Aristas claras</label>
+<label class="chk"><input type="checkbox" id="spin"> Girar solo</label>
+<p class="note">Arrastra para girar, rueda o pellizca para acercar, clic derecho o dos dedos para desplazar. Las redes se prenden en la lista de capas.</p>
+</aside>
+<main class="view">
+<div class="wm">Arq. David Rodríguez Levy</div>
+<div id="load">Cargando modelo…</div>
+<canvas id="c"></canvas>
+<div class="hud" id="hud"></div>
+</main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script>
+{
+const LAYS=[
+ {k:'mu',t:'Muros',c:'#3a424d',m:['Muros 1er piso','Muros 2do piso','Muros ducha baños','Muros zona de ropas']},
+ {k:'fa',t:'Detalles de fachada',c:'#4a535f',m:['Detalles de fachada']},
+ {k:'lo',t:'Losas y pisos',c:'#2a3038',m:['Pisos','Entrepiso 20 cm','Pisos exteriores','Piso zona de ropas']},
+ {k:'cu',t:'Cubierta',c:'#454d58',m:['Cubiertas','Cubierta zona de ropas']},
+ {k:'ve',t:'Ventanas y puertas',c:'#1b2a38',m:['Ventanas y puertas 1er piso','Ventanas y puertas 2do piso','Ventanal del patio','Ventanas zona de ropas'],op:0.62},
+ {k:'es',t:'Escaleras y aparatos',c:'#505a66',m:['Escaleras 2do piso','Extractor cocina','Aparatos zona de ropas']},
+ {k:'ce',t:'Cerramiento',c:'#30363e',m:['Cerramiento']},
+ {k:'mo',t:'Mobiliario y personas',c:'#e9edf0',m:['Mobiliario','Personas']},
+ {k:'re',t:'Redes (luminosas)',c:'#22d3ee',off:true,red:true}];
+const RC={'Red eléctrica':'#c77dff','Red agua fría':'#3d6dff','Red agua caliente':'#ff3b4e','Red sanitaria':'#ff6a1a','Red aguas lluvias':'#2bff9a','Red gas':'#ffe14a'};
+const RM={'Red agua fría':1.45,'Red agua caliente':1.5,'Red gas':1.2,'Red eléctrica':1.4};
+const cv=document.getElementById('c'),hud=document.getElementById('hud');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.localClippingEnabled=true;R.setClearColor(0x0a0a0a,1);
+const S=new THREE.Scene();S.fog=new THREE.FogExp2(0x0a0a0a,0.018);
+const CAM=new THREE.PerspectiveCamera(38,1,0.1,400);const OC=new THREE.OrbitControls(CAM,cv);OC.enableDamping=true;OC.dampingFactor=0.09;
+S.add(new THREE.HemisphereLight(0xffffff,0x3a3e44,0.7));[[9.8,1.3,0],[9.8,4.3,0],[5,1.2,-7]].forEach(p=>{const l=new THREE.PointLight(0xfff8ee,0.45,14,1.8);l.position.set(...p);S.add(l)});
+const k1=new THREE.DirectionalLight(0xffffff,0.55);k1.position.set(-14,26,22);S.add(k1);
+const k2=new THREE.DirectionalLight(0xdddddd,0.25);k2.position.set(20,8,-18);S.add(k2);
+const CX=9.8,CY=10.2;
+const grid=new THREE.GridHelper(60,60,0x4a4a4a,0x262626);grid.material.transparent=true;grid.material.opacity=0.22;grid.position.y=0.002;S.add(grid);
+const clip=[];const mats=[];const G={};
+LAYS.forEach(l=>{G[l.k]=new THREE.Group();G[l.k].visible=!l.off;S.add(G[l.k])});
+const edgeMat=new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:0.22,depthWrite:false,clippingPlanes:clip});mats.push(edgeMat);
+const edgeG=[];
+function geo(v){const a=new Float32Array(v.length);for(let i=0;i<v.length;i+=3){a[i]=v[i]-CX;a[i+1]=v[i+2];a[i+2]=-(v[i+1]-CY)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(a,3));return g}
+const solidsPeople=[];
+function build(d){
+  let tri=0;
+  d.forEach(c=>{
+    let lay,col,red=c.n.startsWith('Redes|');
+    if(red){lay=LAYS.find(l=>l.red);const nm=c.n.slice(6);col=new THREE.Color(RC[nm]||'#ffffff').multiplyScalar(RM[nm]||1)}
+    else{lay=LAYS.find(l=>l.m&&l.m.includes(c.n))||LAYS[0];col=new THREE.Color(lay.c)}
+    if(c.t.length){const g=geo(c.t);g.computeVertexNormals();tri+=c.t.length/9;
+      const OP={mu:0.13,fa:0.16,lo:0.2,cu:0.09,ve:0.07,es:0.28,ce:0.08,mo:0.34},RO={lo:1,mo:2,es:2,mu:3,fa:3,ve:4,cu:5,ce:6};
+      const per=c.n==='Personas';
+      const m=red?new THREE.MeshBasicMaterial({color:col,side:THREE.DoubleSide,clippingPlanes:clip})
+        :new THREE.MeshStandardMaterial({color:per?0x6e737a:0xdfe3e6,roughness:0.9,metalness:0,transparent:true,opacity:per?0.92:(OP[lay.k]||0.22),depthWrite:per,side:THREE.DoubleSide,
+          emissive:0xffffff,emissiveIntensity:per?0:(lay.k==='lo'||lay.k==='mo'?0.035:0.015),clippingPlanes:clip});
+      const me_=new THREE.Mesh(g,m);me_.renderOrder=RO[lay.k]||3;if(c.n==='Personas')solidsPeople.push(me_);
+      mats.push(m);G[lay.k].add(me_)}
+    if(c.l.length&&!red){const a=[];for(let i=0;i<c.l.length;i+=3)a.push(c.l[i]-CX,c.l[i+2],-(c.l[i+1]-CY));const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(a,3));const ls=new THREE.LineSegments(g,edgeMat);G[lay.k].add(ls);edgeG.push(ls);if(c.n==='Personas')solidsPeople.push(ls)}
+  });
+  hud.textContent=`${Math.round(tri).toLocaleString('es-CO')} triángulos · acrílico esmerilado`;
+}
+const box=document.getElementById('lays');
+box.innerHTML=LAYS.map(l=>`<label class="lay${l.off?' off':''}" data-k="${l.k}"><i class="sw" style="background:${l.red?'linear-gradient(90deg,#3d6dff,#ff3b4e,#ff6a1a,#2bff9a,#ffe14a,#c77dff)':l.c}"></i><b>${l.t}</b><input type="checkbox"${l.off?'':' checked'} aria-label="${l.t}"></label>`).join('');
+box.querySelectorAll('.lay').forEach(el=>{const i=el.querySelector('input');i.addEventListener('change',()=>{G[el.dataset.k].visible=i.checked;el.classList.toggle('off',!i.checked)})});
+document.getElementById('edges').addEventListener('change',e=>edgeG.forEach(x=>x.visible=e.target.checked));
+const spin=document.getElementById('spin');spin.addEventListener('change',()=>OC.autoRotate=spin.checked);OC.autoRotateSpeed=1.1;
+function seg(id,fn){const el=document.getElementById(id);el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));fn(b.dataset)})}
+seg('floors',d=>{clip.length=0;if(d.f==='p1')clip.push(new THREE.Plane(new THREE.Vector3(0,-1,0),2.75));if(d.f==='p2')clip.push(new THREE.Plane(new THREE.Vector3(0,-1,0),5.45));mats.forEach(m=>m.needsUpdate=true)});
+const VIEWS={iso:[[17,13,20],[0,2.4,-0.5]],back:[[-15,11,-21],[0,2.4,0.5]],top:[[0,44,0.01],[0,0,0]],front:[[0,3.2,34],[0,3,0]],side:[[34,3.2,0],[0,3,0]]};
+let anim=null;
+function go(k,inst){const [p,t]=VIEWS[k];const p0=CAM.position.clone(),t0=OC.target.clone(),p1=new THREE.Vector3(...p),t1=new THREE.Vector3(...t);
+  if(inst||matchMedia('(prefers-reduced-motion: reduce)').matches){CAM.position.copy(p1);OC.target.copy(t1);return}
+  const st=performance.now();anim=n=>{const q=Math.min(1,(n-st)/700),e=q<.5?2*q*q:1-(-2*q+2)**2/2;CAM.position.lerpVectors(p0,p1,e);OC.target.lerpVectors(t0,t1,e);if(q>=1)anim=null}}
+seg('views',d=>go(d.v));
+const C=new THREE.EffectComposer(R);C.addPass(new THREE.RenderPass(S,CAM));C.addPass(new THREE.UnrealBloomPass(new THREE.Vector2(512,512),0.28,0.5,0.86));
+function size(){const r=cv.parentElement.getBoundingClientRect();R.setSize(r.width,r.height,false);C.setSize(r.width,r.height);CAM.aspect=r.width/Math.max(1,r.height);CAM.updateProjectionMatrix()}
+const ro=new ResizeObserver(size);ro.observe(cv.parentElement);
+go('iso',true);size();
+// ===== Simulación: un día en la casa =====
+const SIM={on:false,data:null,t:0,play:true,spd:400,heat:'now',agents:[],acc:null,accT:null,dirty:true,lastDraw:0};
+const M2W=(x,y,z)=>new THREE.Vector3(x-CX,z,-(y-CY));
+const glowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const r=g.createRadialGradient(32,32,0,32,32,32);
+  r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.25,'rgba(255,255,255,.55)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
+const simG=new THREE.Group();simG.visible=false;S.add(simG);
+// mapa de calor: una textura por piso
+const HX0=2,HY0=-3.6,HW=13.6,HH=27.4,HR=0.1,HC=Math.round(HW/HR),HRW=Math.round(HH/HR);
+const heat={};
+[[1,0.03],[2,2.93]].forEach(([f,z])=>{const cv=document.createElement('canvas');cv.width=HC*3;cv.height=HRW*3;const sm=document.createElement('canvas');sm.width=HC;sm.height=HRW;
+  const tx=new THREE.CanvasTexture(cv);tx.minFilter=THREE.LinearFilter;
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(HW,HH),new THREE.MeshBasicMaterial({map:tx,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,clippingPlanes:clip}));
+  m.rotation.x=-Math.PI/2;const c=M2W(HX0+HW/2,HY0+HH/2,z);m.position.copy(c);m.renderOrder=26;simG.add(m);mats.push(m.material);heat[f]={cv,sm,tx,m}});
+function posAt(p,t){ // posición de una persona en el instante t (segundos del día)
+  let cur=p.p0,mvI=-1;for(let i=0;i<p.mv.length;i++){if(p.mv[i][0]<=t)mvI=i;else break}
+  if(mvI<0)return {x:cur[0],y:cur[1],z:cur[2],walk:false,place:p.first};
+  const [t0,pts,k]=p.mv[mvI],L=p.L[mvI],s=(t-t0)*p.sp;
+  if(s>=L[L.length-1]){if(k==='FUERA')return null;const n=pts.length;return {x:pts[n-3],y:pts[n-2],z:pts[n-1],walk:false,place:k}}
+  let i=0;while(i<L.length-2&&L[i+1]<=s)i++;const u=(s-L[i])/Math.max(1e-6,L[i+1]-L[i]);
+  const a=i*3,b=a+3;return {x:pts[a]+(pts[b]-pts[a])*u,y:pts[a+1]+(pts[b+1]-pts[a+1])*u,z:pts[a+2]+(pts[b+2]-pts[a+2])*u,walk:true,place:k}}
+function fmt(t){t=Math.max(0,Math.round(t));const h=Math.floor(t/3600),m=Math.floor(t%3600/60);return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')}
+function dayPart(t){const h=t/3600;return h<6?'madrugada':h<12?'mañana':h<14?'mediodía':h<18.5?'tarde':'noche'}
+function simInit(D){SIM.data=D;const T=document.getElementById('simT');T.min=D.t0;T.max=D.t1;SIM.t=D.t0+3600*0.5;
+  D.people.forEach(p=>{p.L=p.mv.map(m=>{const a=m[1],L=[0];for(let i=3;i<a.length;i+=3)L.push(L[L.length-1]+Math.hypot(a[i]-a[i-3],a[i+1]-a[i-2],a[i+2]-a[i-1]));return L});
+    p.first='Habitación';p.on=true;p.col=new THREE.Color(p.color);p.acc={1:new Float32Array(HC*HRW),2:new Float32Array(HC*HRW)};
+    const g=new THREE.Group();
+    const orb=new THREE.Mesh(new THREE.SphereGeometry(0.14,20,14),new THREE.MeshBasicMaterial({color:p.col.clone().multiplyScalar(1.8),depthTest:false,transparent:true}));orb.position.y=1.05;orb.renderOrder=30;g.add(orb);
+    const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:p.col,transparent:true,opacity:1,blending:THREE.AdditiveBlending,depthWrite:false,depthTest:false}));sp.renderOrder=29;sp.scale.set(1.1,1.1,1);sp.position.y=1.05;g.add(sp);
+    const beam=new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.02,1.05,6),new THREE.MeshBasicMaterial({color:p.col,transparent:true,opacity:.6,blending:THREE.AdditiveBlending,depthWrite:false,depthTest:false}));beam.renderOrder=28;beam.position.y=0.525;g.add(beam);
+    const ring=new THREE.Mesh(new THREE.RingGeometry(0.16,0.26,28).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:p.col,transparent:true,opacity:.7,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));ring.position.y=0.03;ring.renderOrder=28;g.add(ring);
+    simG.add(g);p.g=g;
+    const N=72,tg=new THREE.BufferGeometry();tg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(N*3),3));tg.setAttribute('color',new THREE.BufferAttribute(new Float32Array(N*3),3));
+    p.trail=new THREE.Line(tg,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,clippingPlanes:clip}));p.trail.frustumCulled=false;p.trail.renderOrder=27;simG.add(p.trail);mats.push(p.trail.material);
+    const tag=document.createElement('div');tag.className='tag3';tag.style.background=p.color;tag.innerHTML=`${p.name}<small>${p.age}</small>`;document.querySelector('.view').appendChild(tag);p.tag=tag});
+  const box=document.getElementById('simPeople');
+  box.innerHTML=D.people.map((p,i)=>`<label class="pp" data-i="${i}"><i class="dot" style="background:${p.color};color:${p.color}"></i><div><b>${p.name}<small>${p.age} años</small></b><div class="r">${p.role}</div><div class="now" id="now${i}"></div>
+    <div class="tp">${p.st.dist} m caminados · ${p.st.stairs===0?'nunca usa la escalera':p.st.stairs+' veces por la escalera'}<br>Más tiempo en: ${p.st.top.slice(0,3).map(x=>x[0]+' '+String(x[1]).replace('.',',')+' h').join(' · ')}</div></div><input type="checkbox" checked aria-label="${p.name}"></label>`).join('');
+  box.querySelectorAll('.pp').forEach(el=>{const i=+el.dataset.i,c=el.querySelector('input');c.addEventListener('change',()=>{D.people[i].on=c.checked;el.classList.toggle('off',!c.checked);SIM.dirty=true;resetAcc()})});
+  document.getElementById('simMeet').innerHTML=D.meet.map(m=>`<button class="mt" data-t="${m.t}"><i>${fmt(m.t)}–${fmt(m.t1)}</i>${m.who.length===5?'Toda la familia':m.who.join(', ')}<span>${m.who.map(n=>`<em style="background:${D.people.find(p=>p.name===n).color}"></em>`).join('')}</span></button>`).join('');
+  document.querySelectorAll('.mt').forEach(b=>b.addEventListener('click',()=>{setT(+b.dataset.t+60);}));
+  document.getElementById('simNote').textContent='Simulación de un día entre semana con rutinas supuestas a partir de las edades, el trabajo de cada uno y la distribución de la casa. Beatriz hace todo su día en el primer piso: su habitación, su baño, el patio, la cocina y el estar quedan a pocos pasos, sin escaleras.';
+  T.addEventListener('input',()=>setT(+T.value));resetAcc()}
+const KR=7,KW=(()=>{const a=[];for(let i=-KR;i<=KR;i++)for(let j=-KR;j<=KR;j++)a.push(Math.exp(-(i*i+j*j)/(2*3.2*3.2)));return a})();
+function resetAcc(){if(!SIM.data)return;SIM.data.people.forEach(p=>{p.acc[1].fill(0);p.acc[2].fill(0)});SIM.accT=SIM.data.t0;SIM.dirty=true}
+function accumulate(to){const D=SIM.data;if(SIM.accT>to){resetAcc()}
+  for(let t=SIM.accT;t<to;t+=10){D.people.forEach(p=>{if(!p.on)return;const q=posAt(p,t);if(!q)return;const f=q.z>1.5?2:1;
+    const c=Math.floor((q.x-HX0)/HR),r=Math.floor((q.y-HY0)/HR);if(c<0||r<0||c>=HC||r>=HRW)return;const A=p.acc[f];
+    const w=q.walk?4:1;for(let dr=-KR;dr<=KR;dr++){const rr=r+dr;if(rr<0||rr>=HRW)continue;for(let dc=-KR;dc<=KR;dc++){const cc=c+dc;if(cc<0||cc>=HC)continue;A[rr*HC+cc]+=w*KW[(dr+KR)*(2*KR+1)+dc+KR]}}})}
+  SIM.accT=Math.max(SIM.accT,to);SIM.dirty=true}
+function drawHeat(){const D=SIM.data;[1,2].forEach(f=>{const h=heat[f],g=h.sm.getContext('2d'),im=g.createImageData(HC,HRW),px=im.data;
+  const on=D.people.filter(p=>p.on);
+  for(let r=0;r<HRW;r++)for(let c=0;c<HC;c++){let R=0,G=0,B=0,S=0;const k=r*HC+c;
+    for(const p of on){const v=p.acc[f][k];if(!v)continue;const a=1-Math.exp(-v/80);R+=p.col.r*a;G+=p.col.g*a;B+=p.col.b*a;S+=a}
+    const o=((HRW-1-r)*HC+c)*4;const I=S?Math.min(1,S)*0.62/S:0;px[o]=R*I*255;px[o+1]=G*I*255;px[o+2]=B*I*255;px[o+3]=255}
+  g.putImageData(im,0,0);const G2=h.cv.getContext('2d');G2.clearRect(0,0,h.cv.width,h.cv.height);G2.filter='blur(2px)';G2.drawImage(h.sm,0,0,h.cv.width,h.cv.height);G2.filter='none';h.tx.needsUpdate=true})}
+function setT(t){SIM.t=Math.max(SIM.data.t0,Math.min(SIM.data.t1,t));SIM.dirty=true}
+function simTick(now,dt){if(!SIM.on||!SIM.data)return;const D=SIM.data;
+  if(SIM.play){SIM.t+=dt*SIM.spd;if(SIM.t>=D.t1){SIM.t=D.t1;SIM.play=false;document.getElementById('simPlay').textContent='▶'}}
+  document.getElementById('simT').value=SIM.t;document.getElementById('simClk').textContent=fmt(SIM.t);document.getElementById('simDay').textContent=dayPart(SIM.t);
+  const r=cv.getBoundingClientRect(),v=new THREE.Vector3();
+  D.people.forEach((p,i)=>{const q=posAt(p,SIM.t);const vis=p.on&&!!q;p.g.visible=vis;p.trail.visible=p.on;
+    document.getElementById('now'+i).textContent=q?(q.walk?'Caminando hacia '+(q.place==='FUERA'?'la calle':q.place.toLowerCase()):'En '+q.place.toLowerCase()):'Fuera de casa';
+    if(q){const w=M2W(q.x,q.y,q.z);p.g.position.copy(w);const s=1+0.08*Math.sin(now/260+i);p.g.children[1].scale.set(1.1*s,1.1*s,1);
+      v.copy(w).setY(w.y+1.35).project(CAM);p.tag.style.left=((v.x+1)/2*r.width)+'px';p.tag.style.top=((1-v.y)/2*r.height)+'px';p.tag.style.opacity=vis&&v.z<1?1:0}else p.tag.style.opacity=0;
+    // estela: últimos 6 minutos
+    const P=p.trail.geometry.attributes.position.array,C=p.trail.geometry.attributes.color.array,N=P.length/3;let last=null;
+    for(let k=0;k<N;k++){const tt=SIM.t-k*5;const qq=tt>=D.t0?posAt(p,tt):null;const pt=qq?M2W(qq.x,qq.y,qq.z+0.05):last;
+      if(pt){P[k*3]=pt.x;P[k*3+1]=pt.y;P[k*3+2]=pt.z;last=pt}else if(k>0){P[k*3]=P[k*3-3];P[k*3+1]=P[k*3-2];P[k*3+2]=P[k*3-1]}
+      const a=qq?(1-k/N)**1.4:0;C[k*3]=p.col.r*a;C[k*3+1]=p.col.g*a;C[k*3+2]=p.col.b*a}
+    p.trail.geometry.attributes.position.needsUpdate=true;p.trail.geometry.attributes.color.needsUpdate=true});
+  heat[1].m.visible=heat[2].m.visible=SIM.heat!=='off';
+  if(SIM.heat==='now')accumulate(SIM.t);else if(SIM.heat==='day'&&SIM.accT<D.t1)accumulate(D.t1);
+  if(SIM.dirty&&SIM.heat!=='off'&&now-SIM.lastDraw>220){drawHeat();SIM.dirty=false;SIM.lastDraw=now}}
+function simToggle(on){SIM.on=on;simG.visible=on;document.getElementById('simOn').hidden=!on;const b=document.getElementById('simGo');b.classList.toggle('on',on);
+  document.getElementById('simGoT').textContent=on?'Salir de la simulación':'Simular un día';document.getElementById('simGoI').textContent=on?'■':'▶';
+  solidsPeople.forEach(m=>m.visible=!on);G.cu.visible=on?false:document.querySelector('.lay[data-k=cu] input').checked;
+  Object.keys(G).forEach(k=>{if(k==='re')return;G[k].traverse(o=>{const m=o.material;if(!m||!m.transparent||o.parent===simG)return;if(m.userData.op0===undefined)m.userData.op0=m.opacity;m.opacity=on?m.userData.op0*(k==='mo'?0.55:0.4):m.userData.op0})});
+  edgeMat.opacity=on?0.12:0.22;
+  if(SIM.data)SIM.data.people.forEach(p=>p.tag.style.opacity=0);
+  if(on&&!SIM.data){fetch('dia.json').then(r=>r.json()).then(D=>{simInit(D)})}
+  if(on)go('iso')}
+document.getElementById('simGo').addEventListener('click',()=>simToggle(!SIM.on));
+document.getElementById('simPlay').addEventListener('click',e=>{SIM.play=!SIM.play;if(SIM.play&&SIM.t>=SIM.data.t1)setT(SIM.data.t0);e.currentTarget.textContent=SIM.play?'❚❚':'▶'});
+seg('simSpd',d=>SIM.spd=+d.s);
+seg('simHeat',d=>{SIM.heat=d.h;resetAcc()});
+window.__sim=SIM;window.__simToggle=simToggle;window.__setT=setT;
+
+let lastN=0;
+function loop(n){const dt=Math.min(0.1,(n-(lastN||n))/1000);lastN=n;simTick(n,dt);if(anim)anim(n);OC.update();C.render();requestAnimationFrame(loop)}
+window.__cam=CAM;window.__oc=OC;
+fetch('modelo.json').then(r=>r.json()).then(d=>{build(d);document.getElementById('load').remove()}).catch(()=>{document.getElementById('load').textContent='No se pudo cargar el modelo.'});
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

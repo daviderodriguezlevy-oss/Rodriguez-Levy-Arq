@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planos casa Ospina Duarte</title>
+<meta name="claude:search" content="Visor 3D oscuro de las 11 láminas de planos de una casa de dos pisos: plantas arquitectónicas con mobiliario, cubiertas, fachadas, cortes, estructura, red hidráulica, sanitaria, eléctrica y de gas. Los muros salen en relieve blanco sobre fondo negro, con texturas de piso, textos y cotas. Se navega lámina por lámina, se inclina la vista y se prenden o apagan capas. Parecido a una presentación de planos en modo oscuro o a un visor CAD.">
+<style>
+/* VOICE: presentación de arquitectura, sobria y nocturna
+   IDEA: las láminas del proyecto como planos de tiza blanca sobre una mesa negra, con los muros levantados en relieve
+   PICTURE: lámina ocupando casi toda la pantalla; muros blancos brillantes con sombra, mobiliario en línea fina, pisos tramados muy tenues
+   COLOUR and TYPE: negro grafito, blanco frío para muros y textos, grises por jerarquía; redes en sus colores; IBM Plex Sans
+   LAYOUT: panel con láminas y capas a la izquierda, visor a la derecha; en móvil el visor arriba */
+:root{color-scheme:dark;--bg:#040507;--panel:rgba(9,11,14,.95);--ink:#eef1f4;--mute:#8a929c;--line:#1b2027;--acc:#ffffff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,200..800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<style>
+.app{display:grid;grid-template-columns:320px minmax(0,1fr);height:100vh}
+.side{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:22px 18px 28px}
+h1{font-size:24px;line-height:1.1;margin:0 0 6px;font-weight:700;text-wrap:balance}
+.sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+h2{font-size:13px;font-weight:700;margin:20px 0 8px;color:var(--mute)}
+.sheets{display:grid;gap:4px}
+.sh{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:start;text-align:left;font:inherit;color:var(--ink);background:transparent;border:1px solid transparent;border-radius:10px;padding:8px 10px;cursor:pointer;min-height:44px}
+.sh:hover{background:#10141a}
+.sh b{font-size:14px;font-weight:700;letter-spacing:.02em}
+.sh span{font-size:13.5px;color:#c3c9d0;line-height:1.3}
+.sh.on{background:#f2f4f6;color:#05070a}.sh.on span{color:#2a3038}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:inherit;font-size:14px;padding:9px 12px;min-height:40px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.seg button.on{background:#f2f4f6;border-color:#f2f4f6;color:#05070a}
+.sh:focus-visible,.seg button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.chk{display:flex;gap:10px;align-items:center;font-size:14.5px;margin:7px 0;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:#e8ebee}
+.note{font-size:12.5px;color:var(--mute);margin-top:18px;line-height:1.45}
+.view{position:relative}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.cap{position:absolute;left:18px;top:14px;pointer-events:none;max-width:70%}
+.cap b{display:block;font-size:13px;letter-spacing:.14em;color:#9aa3ad}
+.cap span{display:block;font-size:20px;font-weight:700;line-height:1.2;text-shadow:0 2px 12px #000}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
+@media(max-width:800px){.app{grid-template-columns:1fr;height:auto;min-height:100vh}body{overflow:auto}.view{order:-1;height:62vh}.side{border-right:0;border-top:1px solid var(--line)}}
+</style>
+<style id="tema">
+/* Sistema visual común Casa Ospina Duarte: carbón, crema #f3ece4 y gris piedra #b8b1a7; Archivo ligera para títulos, IBM Plex Sans para texto */
+:root{--bg:#0b0a09;--panel:rgba(17,15,13,.8);--ink:#f3ece4;--mute:#9b9086;--line:rgba(243,236,228,.11);--acc:#b8b1a7;--cream:#f3ece4}
+body{color:var(--ink)}
+.side{background:var(--panel);backdrop-filter:blur(18px) saturate(1.1);-webkit-backdrop-filter:blur(18px) saturate(1.1);border-right:1px solid var(--line);border-top-color:var(--line)}
+.mark{display:flex;align-items:center;gap:9px;color:var(--ink);font-size:13px;font-weight:600;line-height:1.1;margin:0 0 22px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.mark svg{width:24px;height:24px;flex:none}.mark small{display:block;font-weight:400;font-style:italic;color:var(--mute)}
+.emb .mark{display:none}
+.kick{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.kick::before{content:"";width:22px;height:2px;background:var(--acc)}
+h1{font-family:Archivo,"IBM Plex Sans",sans-serif;font-stretch:100%;font-weight:400;font-size:26px;letter-spacing:-.02em;line-height:1.1;text-shadow:none!important}
+h2{font-size:11.5px!important;font-weight:600!important;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)!important;margin-top:24px!important}
+.sub{color:var(--mute)}
+.seg button{border-radius:999px;border-color:rgba(243,236,228,.16);color:var(--ink);padding:9px 14px}
+.seg button:hover{border-color:rgba(243,236,228,.4)}
+.seg button.on{background:var(--cream)!important;border-color:var(--cream)!important;color:#15120f!important;box-shadow:none!important}
+.sh{border-radius:12px}.sh:hover,.lay:hover,.net:hover{background:rgba(243,236,228,.06)}
+.sh span{color:#c9bfb4}.sh.on{background:var(--cream);color:#15120f}.sh.on b{color:#6f685f}.sh.on span{color:#4a4038}
+.chk input,.lay input,.net input{accent-color:var(--acc)}
+:focus-visible,.seg button:focus-visible,.sh:focus-visible,.lay:focus-within,.net:focus-within{outline:2px solid var(--acc)!important;outline-offset:2px}
+.note{color:var(--mute)}
+.hud,.lvl,#tip{background:rgba(17,15,13,.82)!important;border:1px solid rgba(243,236,228,.14)!important;color:#d9cfc4!important;border-radius:999px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#tip{border-radius:12px}#tip span{color:#b5aa9e!important}
+.cap b{color:var(--acc)!important;font-size:11.5px!important;font-weight:600;letter-spacing:.16em!important;text-transform:uppercase}
+.cap span{font-family:Archivo,"IBM Plex Sans",sans-serif;font-stretch:100%;font-weight:400!important;font-size:22px!important;letter-spacing:-.01em}
+#load{color:var(--mute)}
+</style>
+<script>if(self!==top)document.documentElement.classList.add('emb')</script>
+<style id="credcss">.cred{font-size:12.5px;color:var(--mute);margin:-4px 0 14px;letter-spacing:.01em}.cred b{color:var(--ink);font-weight:500}
+.wm{position:absolute;right:16px;top:14px;z-index:3;pointer-events:none;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(243,238,230,.72);display:flex;align-items:center;gap:10px}
+.wm::before{content:"";width:22px;height:1px;background:rgba(243,238,230,.6)}</style>
+<div class="app">
+<aside class="side">
+<div class="mark"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 14L15 4l12 10"/><path d="M6 12v14h18V12"/><path d="M12 26v-7h6v7"/></svg><span>Arq. David Rodríguez Levy<small>Casa Ospina Duarte</small></span></div>
+<p class="kick">02 · Planos</p>
+<h1 id="ttl">Planos del proyecto</h1>
+<p class="sub" id="subt">Vivienda Ospina Duarte, Niza (Bogotá). Las 11 láminas del juego de planos, en oscuro y con los muros en relieve.</p>
+<p class="cred">Diseño arquitectónico: <b>Arq. David Rodríguez Levy</b></p>
+<div class="seg" id="ov"><button data-s="all">Ver todas las láminas</button></div>
+<h2>Láminas</h2>
+<div class="sheets" id="sheets"></div>
+<h2>Vista</h2>
+<div class="seg" id="tilt"><button data-t="0">Planta</button><button data-t="1" class="on">Inclinada</button></div>
+<h2>Capas</h2>
+<label class="chk"><input type="checkbox" data-l="relieve" checked> Muros y columnas en relieve</label>
+<label class="chk"><input type="checkbox" data-l="mob" checked> Mobiliario y vegetación</label>
+<label class="chk"><input type="checkbox" data-l="piso" checked> Materiales y texturas</label>
+<label class="chk"><input type="checkbox" data-l="luz" checked> Luz y sombras</label>
+<label class="chk"><input type="checkbox" data-l="redes" checked> Redes en color</label>
+<label class="chk"><input type="checkbox" data-l="cota" checked> Cotas</label>
+<label class="chk"><input type="checkbox" data-l="txt" checked> Textos</label>
+<label class="chk"><input type="checkbox" data-l="rotulo" checked> Marco y rótulo</label>
+<p class="note">Arrastra para desplazarte, rueda o pellizca para acercar, clic derecho o dos dedos para girar e inclinar. Doble clic sobre una lámina para ir a ella.</p>
+</aside>
+<main class="view">
+<div class="wm">Arq. David Rodríguez Levy</div>
+<div id="load">Cargando planos…</div>
+<canvas id="c"></canvas>
+<div class="cap" id="cap"></div>
+</main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/BufferGeometryUtils.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script>
+{
+const COL={ctx:'#4d4a46',tex:'#5d6670',tx_lad:'#7c5f4d',tx_pan:'#b2aca2',tx_mad:'#5a412f',tx_vid:'#f1d3a2',tx_con:'#6f6c66',tx_teja:'#62402f',tx_pol:'#86999b',tx_ces:'#5c7a4e',smob:'#262220',smobd:'#47403a',muro:'#ffffff',ventana:'#c6d0d9',vista:'#9ba4ae',base:'#88919b',cerr:'#626a73',mob:'#cfb185',mobd:'#937e60',mobt:'#2c333b',mobref:'#3d454e',veg:'#8fac82',
+ txtl:'#ffffff',rotulo:'#8b949e',cota:'#7f8994',eje:'#454d57',corte:'#ffffff',fachada:'#eef1f4',cubierta:'#c9d0d7',col:'#ffffff',viga:'#c3cad1',
+ ciment:'#a3abb4',refuerzo:'#6c747d',correa:'#9aa2ab',af:'#5c8dff',ac:'#ff5363',an:'#ff8236',ll:'#3ff0a2',vent:'#79e0f0',gas:'#ffdc55',
+ ilum:'#fff0b0',tomas:'#cf96ff',circ:'#b985ff',piso_madera:'#1d232b',piso_grilla:'#222932',piso_wood:'#3a3129',piso_tile60:'#30343a',piso_tile30:'#2f3539',piso_deck:'#3d3326',piso_herring:'#3b3029',piso_grass:'#34452f'};
+const GROUP={ctx:'base',tex:'mob',smob:'mob',smobd:'mob',tx_lad:'piso',tx_pan:'piso',tx_mad:'piso',tx_vid:'piso',tx_con:'piso',tx_teja:'piso',tx_pol:'piso',tx_ces:'piso',piso_wood:'piso',piso_tile60:'piso',piso_tile30:'piso',piso_deck:'piso',piso_herring:'piso',piso_grass:'piso',mob:'mob',mobd:'mob',mobt:'mob',mobref:'mob',veg:'mob',piso_madera:'piso',piso_grilla:'piso',af:'redes',ac:'redes',an:'redes',ll:'redes',vent:'redes',gas:'redes',ilum:'redes',tomas:'redes',circ:'redes',cota:'cota',rotulo:'rotulo',txtl:'txt'};
+const LIFT={tex:0.008,smob:0.016,smobd:0.017,tx_lad:0.007,tx_pan:0.007,tx_mad:0.007,tx_vid:0.007,tx_con:0.007,tx_teja:0.007,tx_pol:0.007,tx_ces:0.007,piso_wood:0.004,piso_tile60:0.004,piso_tile30:0.004,piso_deck:0.004,piso_herring:0.004,piso_grass:0.004,mobt:0.006,mobref:0.013,piso_madera:0.004,piso_grilla:0.004,cerr:0.01,base:0.012,eje:0.008,cota:0.014};
+const cv=document.getElementById('c'),cap=document.getElementById('cap');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.setClearColor(0x000000,1);
+const S=new THREE.Scene();
+const CAM=new THREE.PerspectiveCamera(30,1,1,1500);
+const OC=new THREE.MapControls(CAM,cv);OC.enableDamping=true;OC.dampingFactor=0.1;OC.maxPolarAngle=1.25;OC.screenSpacePanning=false;OC.minDistance=3;OC.maxDistance=600;
+S.add(new THREE.HemisphereLight(0xffffff,0x202833,0.55));
+const sun=new THREE.DirectionalLight(0xffffff,0.75);sun.position.set(-40,90,60);S.add(sun);
+const G={};['base','relieve','mob','piso','luz','redes','cota','txt','rotulo'].forEach(k=>{G[k]=new THREE.Group();S.add(G[k])});
+const W=(x,y,h=0)=>[x,h,-y];
+let SH=[];const CLIP=[];
+function sheetsBuild(sh){
+  const pm=new THREE.MeshBasicMaterial({color:0x000000,depthWrite:false});
+  sh.forEach(s=>{const g=new THREE.PlaneGeometry(s.x1-s.x0,s.y1-s.y0);g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,pm);m.renderOrder=-2;m.position.set((s.x0+s.x1)/2,-0.01,-(s.y0+s.y1)/2);G.base.add(m)});
+  const gg=new THREE.PlaneGeometry(900,600);gg.rotateX(-Math.PI/2);const gm=new THREE.Mesh(gg,new THREE.MeshBasicMaterial({color:0x000000,depthWrite:false}));gm.renderOrder=-3;gm.position.set(107,-0.4,22);S.add(gm);
+}
+function lines(cls,arr,circ){
+  const p=[],y=LIFT[cls]||0.016;
+  for(let i=0;i<arr.length;i+=4)p.push(arr[i],y,-arr[i+1],arr[i+2],y,-arr[i+3]);
+  if(circ)for(let i=0;i<circ.length;i+=3){const x=circ[i],z=circ[i+1],r=circ[i+2],n=r<0.1?10:28;for(let k=0;k<n;k++){const a=k/n*6.2832,b=(k+1)/n*6.2832;p.push(x+r*Math.cos(a),y,-(z+r*Math.sin(a)),x+r*Math.cos(b),y,-(z+r*Math.sin(b)))}}
+  if(!p.length)return;
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));
+  const m=new THREE.LineBasicMaterial({color:(/^tx_|^smob|^mob$|^mobd$|^veg$/.test(cls)?NEU(COL[cls],0.5,0.7):(COL[cls]||'#9aa3ad'))});
+  const ls=new THREE.LineSegments(g,m);(G[GROUP[cls]]||G.base).add(ls);
+}
+const H=0.32;
+const wallMat=new THREE.MeshLambertMaterial({color:0xffffff,emissive:0x9aa0a8});
+const shadowMat=new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0.75,depthWrite:false});
+function shape(rings){const toV=r=>{const v=[];for(let i=0;i<r.length;i+=2)v.push(new THREE.Vector2(r[i],r[i+1]));return v};
+  const s=new THREE.Shape(toV(rings[0]));rings.slice(1).forEach(h=>s.holes.push(new THREE.Path(toV(h))));return s}
+function relief(polys,h){
+  const geos=[],sg=[];
+  polys.forEach(r=>{const s=shape(r);const g=new THREE.ExtrudeGeometry(s,{depth:h,bevelEnabled:false});g.rotateX(-Math.PI/2);geos.push(g.toNonIndexed());
+    [[0.10,0.13],[0.22,0.28],[0.36,0.46],[0.54,0.68]].forEach(([dx,dz],k)=>{const f=new THREE.ShapeGeometry(s);f.rotateX(-Math.PI/2);f.translate(dx,0.002+0.0001*k,dz);(sg[k]=sg[k]||[]).push(f.toNonIndexed())})});
+  if(!geos.length)return;
+  const m=new THREE.Mesh(THREE.BufferGeometryUtils.mergeBufferGeometries(geos),wallMat);G.relieve.add(m);
+  [0.55,0.34,0.2,0.1].forEach((op,k)=>{if(!sg[k])return;const m=new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:op,depthWrite:false,depthTest:false});
+    const sm=new THREE.Mesh(THREE.BufferGeometryUtils.mergeBufferGeometries(sg[k]),m);sm.renderOrder=-1-k*0.01;G.relieve.add(sm)});
+}
+function dots(arr){const p=[];for(let i=0;i<arr.length;i+=2)p.push(arr[i],0.005,-arr[i+1]);const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));
+  G.piso.add(new THREE.Points(g,new THREE.PointsMaterial({color:0x39414b,size:1.6,sizeAttenuation:false})))}
+function texts(list,gl){
+  const buckets={};
+  list.forEach(([x,y,h,rot,al,str,cls])=>{
+    let w=0;for(const ch of str)w+=(gl[ch]?gl[ch].a:0.6);w*=h;
+    let ox=al===1||al===4?-w/2:al===2?-w:0,oy=al===4?-h/2:0;
+    const c=Math.cos(rot),s=Math.sin(rot);let cx=0;
+    const B=buckets[cls]||(buckets[cls]={p:[],i:[]});const lift=cls==='cota'?0.03:0.36;
+    for(const ch of str){const g=gl[ch];if(!g){cx+=0.6*h;continue}
+      const base=B.p.length/3;
+      for(let k=0;k<g.v.length;k+=2){const u=ox+cx+g.v[k]*h,v=oy+g.v[k+1]*h;B.p.push(x+u*c-v*s,lift,-(y+u*s+v*c))}
+      for(const k of g.i)B.i.push(base+k);cx+=g.a*h}
+  });
+  Object.entries(buckets).forEach(([cls,B])=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(B.p,3));g.setIndex(B.i);
+    const col={cota:'#9aa4ae',rotulo:'#d9dee3',code:'#ffffff',txt:'#f4f6f8',txtl:'#f4f6f8',corte:'#ffffff',eje:'#8a939d'}[cls]||'#eef1f4';
+    const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:col,side:THREE.DoubleSide}));
+    (cls==='cota'?G.cota:(cls==='rotulo'||cls==='code')?G.rotulo:G.txt).add(m)});
+}
+
+const VS=0.12;
+function furn(list){
+  const geos=[],top={m:[],d:[],v:[]},K=['m','d','v'];
+  list.forEach(o=>{
+    if(o.ring&&o.h>0){const s=shape([o.ring]);const g=new THREE.ExtrudeGeometry(s,{depth:o.h*VS,bevelEnabled:false,curveSegments:4});g.rotateX(-Math.PI/2);geos.push(g.toNonIndexed())}
+    const y=o.lift*VS+0.004;
+    K.forEach(k=>{const a=o[k];for(let i=0;i<a.length;i+=4)top[k].push(a[i],y,-a[i+1],a[i+2],y,-a[i+3])});
+    const c=o.c;for(let i=0;i<c.length;i+=4){const x=c[i],z=c[i+1],r=c[i+2],k=K[c[i+3]],n=r<0.1?10:24;
+      for(let j=0;j<n;j++){const a=j/n*6.2832,b=(j+1)/n*6.2832;top[k].push(x+r*Math.cos(a),y,-(z+r*Math.sin(a)),x+r*Math.cos(b),y,-(z+r*Math.sin(b)))}}
+  });
+  if(geos.length){const g=THREE.BufferGeometryUtils.mergeBufferGeometries(geos);
+    G.mob.add(new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0x2c2925,emissive:0x0a0908,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1})));
+    G.mob.add(new THREE.LineSegments(new THREE.EdgesGeometry(g,35),new THREE.LineBasicMaterial({color:0x5f5444})))}
+  const cc={m:NEU(COL.mob,0.5,0.7),d:NEU(COL.mobd,0.5,0.7),v:'#55634c'};
+  K.forEach(k=>{if(!top[k].length)return;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(top[k],3));G.mob.add(new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:cc[k]})))});
+}
+
+const NEU=(c,sf=0.42,lf=0.5)=>{const k=new THREE.Color(c),h={};k.getHSL(h);k.setHSL(h.h,h.s*sf,h.l*lf);return k};
+const TL=new THREE.TextureLoader(),TXC={};
+function texN(n,sc){const k=n+'|'+(sc||1);if(!TXC[k]){const t=TL.load('tex/'+n+'.png');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;if(sc)t.repeat.set(1/sc,1/sc);TXC[k]=t}return TXC[k]}
+const FMC={};
+function artFills(list){
+  list.forEach(([col,al,ord,tx,sc,rings])=>{
+    const key=col+al+(tx||'')+sc;let m=FMC[key];
+    if(!m){m=new THREE.MeshBasicMaterial({color:NEU(col),transparent:al<1,opacity:al,depthTest:false,depthWrite:false,side:THREE.DoubleSide});if(tx)m.map=texN(tx,sc);FMC[key]=m}
+    const g=new THREE.ShapeGeometry(shape(rings));g.rotateX(-Math.PI/2);const me=new THREE.Mesh(g,m);me.renderOrder=-1.95+ord*0.1;
+    (ord>=0.3?G.mob:G.piso).add(me)});
+}
+function artSprites(list){
+  const sh=new THREE.MeshBasicMaterial({map:gradTex('rad'),color:0x000000,transparent:true,opacity:0.55,depthTest:false,depthWrite:false});
+  list.forEach(([n,x0,y0,x1,y1,o])=>{
+    const w=x1-x0,h=y1-y0;const g=new THREE.PlaneGeometry(w,h);g.rotateX(-Math.PI/2);
+    const isSh=n==='shadow';
+    const m=isSh?new THREE.MeshBasicMaterial({map:gradTex('rad'),color:0x000000,transparent:true,opacity:0.6,depthTest:false,depthWrite:false})
+      :new THREE.MeshBasicMaterial({map:texN(n),color:(o<0&&o>-0.9)?0x63665e:(o<0?0x3d403a:(n.startsWith('person')?0x8a8a86:0x63665e)),transparent:true,alphaTest:0.04,depthTest:false,depthWrite:false});
+    const me=new THREE.Mesh(g,m);me.position.set((x0+x1)/2,0.02,-(y0+y1)/2);
+    me.renderOrder=isSh?(o>=2?1.9:-1.0):(o<0?-1.97:(o>=3?2:3));G.mob.add(me);
+    if(o===2){const s=new THREE.Mesh(g.clone(),sh);s.scale.set(1.05,1,1.05);s.position.set((x0+x1)/2+w*0.12,0.019,-(y0+y1)/2+h*0.15);s.renderOrder=-1.0;G.luz.add(s)}
+  });
+}
+function artSpr3(list){
+  list.forEach(([n,x0,y0,x1,y1,hh])=>{const g=new THREE.PlaneGeometry(x1-x0,y1-y0);g.rotateX(-Math.PI/2);
+    const me=new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:texN(n),color:0x63665e,transparent:true,alphaTest:0.3,depthWrite:false}));
+    me.position.set((x0+x1)/2,hh*VS+0.008,-(y0+y1)/2);me.renderOrder=1;G.mob.add(me)});
+}
+
+function gradTex(kind){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');let gr;
+  if(kind==='lin'){gr=g.createLinearGradient(0,0,0,128);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(0.35,'rgba(255,255,255,.45)');gr.addColorStop(1,'rgba(255,255,255,0)')}
+  else{gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(0.3,'rgba(255,255,255,.45)');gr.addColorStop(1,'rgba(255,255,255,0)')}
+  g.fillStyle=gr;g.fillRect(0,0,128,128);const t=new THREE.CanvasTexture(c);return t}
+function effects(fx){
+  const fill0=new THREE.MeshBasicMaterial({color:0x10141a,depthWrite:false}),fill1=new THREE.MeshBasicMaterial({color:0x0b0e12,depthWrite:false});
+  const shm=new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0.6,depthWrite:false});
+  const fills=[[],[]],shs=[];
+  fx.fp.forEach(([z,ring])=>{const v=[];for(let i=0;i<ring.length;i+=2)v.push(new THREE.Vector2(ring[i],ring[i+1]));const sh=new THREE.Shape(v);
+    const g=new THREE.ShapeGeometry(sh);g.rotateX(-Math.PI/2);g.translate(0,0.009+0.0005*z,0);fills[z>0?1:0].push(g.toNonIndexed());
+    if(z>0){const o=0.05+0.035*z,s2=new THREE.ShapeGeometry(sh);s2.rotateX(-Math.PI/2);s2.translate(o,0.0075,o*1.2);shs.push(s2.toNonIndexed())}});
+  const M=a=>THREE.BufferGeometryUtils.mergeBufferGeometries(a);
+  if(fills[0].length){const m=new THREE.Mesh(M(fills[0]),fill0);m.renderOrder=-1;G.mob.add(m)}if(fills[1].length){const m=new THREE.Mesh(M(fills[1]),fill1);m.renderOrder=-0.5;G.mob.add(m)}
+  if(shs.length){const m=new THREE.Mesh(M(shs),shm);m.renderOrder=-0.8;G.luz.add(m)}
+  const lin=gradTex('lin'),rad=gradTex('rad');
+  const warm=new THREE.MeshBasicMaterial({map:lin,color:0xffcf94,transparent:true,opacity:0.16,blending:THREE.AdditiveBlending,depthWrite:false});
+  fx.light.forEach(([x1,y1,x2,y2,nx,ny])=>{const D=2.6,sp=0.55;const ux=x2-x1,uy=y2-y1,l=Math.hypot(ux,uy)||1;const tx=ux/l,ty=uy/l;
+    const p=[[x1,y1],[x2,y2],[x2+nx*D+tx*sp,y2+ny*D+ty*sp],[x1+nx*D-tx*sp,y1+ny*D-ty*sp]];
+    const g=new THREE.BufferGeometry();const P3=q=>[q[0],0.02,-q[1]];
+    g.setAttribute('position',new THREE.Float32BufferAttribute([...P3(p[0]),...P3(p[1]),...P3(p[2]),...P3(p[0]),...P3(p[2]),...P3(p[3])],3));
+    g.setAttribute('uv',new THREE.Float32BufferAttribute([0,1,1,1,1,0,0,1,1,0,0,0],2));const m=new THREE.Mesh(g,warm);m.renderOrder=2;G.luz.add(m)});
+  const lampM=new THREE.MeshBasicMaterial({map:rad,color:0xffc47a,transparent:true,opacity:0.32,blending:THREE.AdditiveBlending,depthWrite:false});
+  fx.lamps.forEach(([x,y])=>{const g=new THREE.PlaneGeometry(2.4,2.4);g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,lampM);m.position.set(x,0.022,-y);m.renderOrder=2;G.luz.add(m)});
+  const skyM=new THREE.MeshBasicMaterial({map:rad,color:0xbcd6ff,transparent:true,opacity:0.22,blending:THREE.AdditiveBlending,depthWrite:false});
+  fx.sky.forEach(([x1,y1,x2,y2])=>{const g=new THREE.PlaneGeometry((x2-x1)*1.6,(y2-y1)*1.6);g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,skyM);m.position.set((x1+x2)/2,0.021,-(y1+y2)/2);m.renderOrder=2;G.luz.add(m)});
+}
+
+// cámara
+let anim=null;
+function fly(cx,cy,w,h,tilt,inst){
+  const asp=CAM.aspect||1.6,fov=CAM.fov*Math.PI/180;const d=Math.max(h/2/Math.tan(fov/2),w/2/Math.tan(fov/2)/asp)*1.08;
+  const t1=new THREE.Vector3(cx,0,-cy);const p1=tilt?new THREE.Vector3(cx,d*1.02,-cy+d*0.5):new THREE.Vector3(cx,d,-cy+0.001);
+  if(inst||matchMedia('(prefers-reduced-motion: reduce)').matches){CAM.position.copy(p1);OC.target.copy(t1);return}
+  const p0=CAM.position.clone(),t0=OC.target.clone(),st=performance.now();
+  anim=n=>{const q=Math.min(1,(n-st)/900),e=q<.5?4*q*q*q:1-(-2*q+2)**3/2;CAM.position.lerpVectors(p0,p1,e);OC.target.lerpVectors(t0,t1,e);if(q>=1)anim=null}
+}
+let cur=0,tilt=1;
+const GRP={arq:/^A-/,est:/^E-/,red:/^(H|S|EL|G)-/},GT={arq:['Planos arquitectónicos','Plantas, cubiertas, fachadas y cortes'],est:['Planos estructurales','Cimentación, entrepiso y cubierta'],red:['Planos de redes','Hidráulica, sanitaria, eléctrica y gas']};
+let grp=null;const IDX=()=>SH.map((s,k)=>k).filter(k=>!grp||GRP[grp].test(SH[k].code));
+function setGroup(g,inst){grp=GRP[g]?g:null;const ix=IDX();
+  R.localClippingEnabled=true;CLIP.length=0;
+  if(grp){const ya=Math.min(...ix.map(k=>SH[k].y0))-3,yb=Math.max(...ix.map(k=>SH[k].y1))+3;CLIP.push(new THREE.Plane(new THREE.Vector3(0,0,-1),-ya),new THREE.Plane(new THREE.Vector3(0,0,1),yb))}
+  S.traverse(o=>{if(o.material)[].concat(o.material).forEach(m=>{m.clippingPlanes=CLIP;m.needsUpdate=true})});
+  document.getElementById('ttl').textContent=grp?GT[grp][0]:'Planos del proyecto';
+  document.getElementById('subt').textContent=grp?`Vivienda Ospina Duarte, Niza (Bogotá). ${GT[grp][1]}: ${ix.length} láminas.`:'Vivienda Ospina Duarte, Niza (Bogotá). Las 11 láminas del juego de planos, en oscuro y con los muros en relieve.';
+  document.querySelector('#ov button').textContent=grp?'Ver las '+ix.length+' láminas':'Ver todas las láminas';
+  document.getElementById('sheets').innerHTML=ix.map(k=>{const s=SH[k];return `<button class="sh" data-k="${k}"><b>${s.code}</b><span>${s.title.charAt(0)+s.title.slice(1).toLowerCase()}</span></button>`}).join('');
+  go(ix[0],inst)}
+function go(i,inst){cur=i;document.querySelectorAll('.sh').forEach(b=>b.classList.toggle('on',+b.dataset.k===i));document.querySelector('#ov button').classList.toggle('on',i<0);
+  if(i<0){const ix=IDX();const x0=Math.min(...ix.map(k=>SH[k].x0)),x1=Math.max(...ix.map(k=>SH[k].x1)),y0=Math.min(...ix.map(k=>SH[k].y0)),y1=Math.max(...ix.map(k=>SH[k].y1));
+    cap.innerHTML=`<b>${grp?GT[grp][0].toUpperCase():'JUEGO DE PLANOS'}</b><span>${ix.length} láminas</span>`;fly((x0+x1)/2,(y0+y1)/2,x1-x0+10,y1-y0+10,tilt,inst);return}
+  const s=SH[i];cap.innerHTML=`<b>${s.code}</b><span>${s.title.charAt(0)+s.title.slice(1).toLowerCase()}</span>`;
+  fly((s.x0+s.x1)/2,(s.y0+s.y1)/2,s.x1-s.x0,s.y1-s.y0,tilt,inst)}
+document.getElementById('ov').addEventListener('click',()=>go(-1));
+document.getElementById('tilt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tilt=+b.dataset.t;document.querySelectorAll('#tilt button').forEach(x=>x.classList.toggle('on',x===b));go(cur)});
+document.querySelectorAll('[data-l]').forEach(i=>i.addEventListener('change',()=>{G[i.dataset.l].visible=i.checked}));
+const ray=new THREE.Raycaster(),gp=new THREE.Plane(new THREE.Vector3(0,1,0),0);
+cv.addEventListener('dblclick',e=>{const r=cv.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:-(e.clientY-r.top)/r.height*2+1},CAM);const p=new THREE.Vector3();if(!ray.ray.intersectPlane(gp,p))return;
+  const k=SH.findIndex(s=>p.x>=s.x0&&p.x<=s.x1&&-p.z>=s.y0&&-p.z<=s.y1);if(k>=0&&IDX().includes(k))go(k)});
+const C=new THREE.EffectComposer(R);C.addPass(new THREE.RenderPass(S,CAM));const bloom=new THREE.UnrealBloomPass(new THREE.Vector2(512,512),0.55,0.35,0.82);C.addPass(bloom);
+function size(){const r=cv.parentElement.getBoundingClientRect();R.setSize(r.width,r.height,false);C.setSize(r.width,r.height);CAM.aspect=r.width/Math.max(1,r.height);CAM.updateProjectionMatrix()}
+let lastW=0;new ResizeObserver(()=>{size();const w=cv.clientWidth;if(SH&&SH.length&&!anim&&Math.abs(w-lastW)>40)go(cur,true);lastW=w}).observe(cv.parentElement);size();
+function loop(n){if(anim)anim(n);OC.update();C.render();requestAnimationFrame(loop)}
+window.__cam=CAM;window.__oc=OC;window.__go=go;window.__G=G;
+fetch('planos.json').then(r=>r.json()).then(d=>{
+  SH=d.sheets;sheetsBuild(SH);
+  const box=document.getElementById('sheets');
+  box.addEventListener('click',e=>{const b=e.target.closest('.sh');if(b)go(+b.dataset.k)});
+  Object.entries(d.segs).forEach(([k,v])=>lines(k,v,d.circ[k]));
+  Object.entries(d.circ).forEach(([k,v])=>{if(!d.segs[k])lines(k,[],v)});
+  relief(d.walls,H);relief(d.cols,H);if(d.dots.length)dots(d.dots);texts(d.texts,d.glyphs);if(d.fx){effects(d.fx);if(d.fx.f3)furn(d.fx.f3);if(d.fx.fills)artFills(d.fx.fills);if(d.fx.sprites)artSprites(d.fx.sprites);if(d.fx.spr3)artSpr3(d.fx.spr3)}
+  document.getElementById('load').remove();setGroup(location.hash.slice(1),true);addEventListener('hashchange',()=>setGroup(location.hash.slice(1)));
+}).catch(err=>{document.getElementById('load').textContent='No se pudieron cargar los planos.';console.error(err)});
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
