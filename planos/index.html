@@ -280,7 +280,7 @@ function setGroup(g,inst){grp=GRP[g]?g:null;const ix=IDX();
 function go(i,inst){cur=i;document.querySelectorAll('.sh').forEach(b=>b.classList.toggle('on',+b.dataset.k===i));document.querySelector('#ov button').classList.toggle('on',i<0);
   if(i<0){const ix=IDX();const x0=Math.min(...ix.map(k=>SH[k].x0)),x1=Math.max(...ix.map(k=>SH[k].x1)),y0=Math.min(...ix.map(k=>SH[k].y0)),y1=Math.max(...ix.map(k=>SH[k].y1));BND=[x0-3,x1+3,y0-3,y1+3];OC.maxDistance=Math.max(x1-x0,y1-y0)*2.2;
     cap.innerHTML=`<b>${grp?GT[grp][0].toUpperCase():'JUEGO DE PLANOS'}</b><span>${ix.length} láminas</span>`;fly((x0+x1)/2,(y0+y1)/2,x1-x0+10,y1-y0+10,tilt,inst);return}
-  const s=SH[i];BND=[s.x0-2,s.x1+2,s.y0-2,s.y1+2];OC.maxDistance=110;cap.innerHTML=`<b>${s.code}</b><span>${s.title.charAt(0)+s.title.slice(1).toLowerCase()}</span>`;
+  const s=SH[i];{const ix=IDX();BND=[Math.min(...ix.map(k=>SH[k].x0))-3,Math.max(...ix.map(k=>SH[k].x1))+3,Math.min(...ix.map(k=>SH[k].y0))-3,Math.max(...ix.map(k=>SH[k].y1))+3]}OC.maxDistance=110;cap.innerHTML=`<b>${s.code}</b><span>${s.title.charAt(0)+s.title.slice(1).toLowerCase()}</span>`;
   fly((s.x0+s.x1)/2,(s.y0+s.y1)/2,s.x1-s.x0,s.y1-s.y0,tilt,inst)}
 document.getElementById('ov').addEventListener('click',()=>go(-1));
 document.getElementById('tilt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tilt=+b.dataset.t;document.querySelectorAll('#tilt button').forEach(x=>x.classList.toggle('on',x===b));go(cur)});
