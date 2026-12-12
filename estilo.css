@@ -44,6 +44,8 @@ a{color:inherit;text-decoration:none}
 .about .txt{animation:entra 1s .25s cubic-bezier(.2,.7,.2,1) both}
 .about .txt p{margin:0;color:var(--soft);font-size:clamp(16px,1.35vw,19px);line-height:1.6;font-weight:300}
 .about .txt p+p{margin-top:18px}
+.about.solo{display:block;max-width:720px}
+.about.solo .facts{margin-top:0;animation:entra 1s .15s cubic-bezier(.2,.7,.2,1) both}
 .facts{list-style:none;margin:40px 0 0;padding:0}
 .facts li{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-top:1px solid var(--line);font-size:14px}
 .facts li span:first-child{color:var(--mute)}
