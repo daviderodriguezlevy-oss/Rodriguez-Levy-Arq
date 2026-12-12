@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casa Ospina Duarte · Arq. David Rodríguez Levy</title>
+<meta name="claude:search" content="Sitio de presentación de un proyecto de vivienda unifamiliar de dos pisos en Niza, Bogotá: una sola página oscura y sobria que se recorre bajando, con la foto de la fachada al atardecer, la ficha técnica, álbumes de imágenes, planos y modelos 3D que se abren a pantalla completa. Parecido a la monografía de un estudio de arquitectura, minimalista y en tonos neutros.">
+<style>
+/* VOICE: sobrio, pausado, de monografía de arquitectura
+   IDEA: recorrer la casa bajando, una idea por pantalla
+   PICTURE: la fachada al atardecer a pantalla completa, con el nombre en letra fina abajo a la izquierda
+   COLOUR and TYPE: carbón #0d0d0c, crema #ece8e2, grises cálidos; Archivo en dos pesos (300 y 400) y rótulos en mayúsculas espaciadas
+   LAYOUT: una sola columna de secciones con mucho aire; tarjetas sin marco con el texto debajo; visores y álbumes se abren encima a pantalla completa */
+:root{color-scheme:dark;--bg:#0d0d0c;--bg2:#121211;--ink:#ece8e2;--mute:#8f8a83;--faint:#5a5650;--line:#24221f;--pad:clamp(22px,5vw,72px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Archivo,system-ui,sans-serif;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.lbl{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);font-weight:400}
+.ph{filter:saturate(.62) contrast(.96) brightness(.9)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..600&family=Pinyon+Script&display=swap" rel="stylesheet">
+</head>
+<body>
+<style>
+.top{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px var(--pad);transition:background .4s,padding .4s}
+.top.solid{background:rgba(13,13,12,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding-top:16px;padding-bottom:16px}
+.top a,.top button{color:#e9e4dd;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.top .n{display:flex;gap:clamp(18px,3.4vw,48px)}
+.top .n a{color:#cfc9c1;transition:color .2s}.top .n a:hover{color:#fff}
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden}
+.scene{position:absolute;left:50%;top:50%;width:max(100vw,calc(max(100svh,560px)*1.7768));aspect-ratio:1672/941;transform:translate(-50%,-50%);z-index:0;animation:in 2.2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes in{from{opacity:0}to{opacity:1}}
+.scene img{position:absolute;left:0;width:100%;display:block;pointer-events:none;user-select:none;filter:saturate(.62) contrast(.96) brightness(.9)}
+.scene .bg{top:0;height:100%}
+.scene .fg{bottom:0;height:82.04%;z-index:3}
+.word{position:absolute;left:50%;top:18.5%;z-index:2;margin:0;font-family:Archivo,sans-serif;font-stretch:108%;font-weight:600;color:#f3ece4;font-size:min(17.6vw,calc(max(100svh,560px)*.30));line-height:.8;letter-spacing:-.025em;white-space:nowrap;--tx:-50%;transform:translateX(-50%);animation:sube 1.4s .2s cubic-bezier(.2,.7,.2,1) both}
+.script{position:absolute;left:56%;top:41%;z-index:4;margin:0;font-family:"Pinyon Script",cursive;font-weight:400;color:#fff;font-size:min(10.5vw,calc(max(100svh,560px)*.18));line-height:1;text-shadow:0 4px 30px rgba(0,0,0,.35);animation:sube 1.4s .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes sube{from{opacity:0;transform:translate(var(--tx,0),40px)}to{opacity:1;transform:translate(var(--tx,0),0)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,13,12,.3),rgba(13,13,12,0) 16%,rgba(13,13,12,0) 66%,rgba(13,13,12,.8));pointer-events:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hero .t{position:absolute;left:var(--pad);bottom:clamp(40px,7vh,80px);z-index:2;animation:up 1.4s .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.hero h1{margin:0;font-weight:300;font-size:clamp(52px,7.4vw,108px);line-height:.98;letter-spacing:-.035em}
+.hero h1 span{color:#9d978f}
+.hero .go{position:absolute;right:var(--pad);bottom:clamp(40px,7vh,80px);z-index:2;color:#ece8e2;border-bottom:1px solid rgba(236,232,226,.5);padding:10px 0 6px}
+.hero .go:hover{border-color:#ece8e2}
+.sec{padding:clamp(96px,14vw,170px) var(--pad)}
+.rule{height:1px;background:var(--line);margin:0 var(--pad)}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:clamp(48px,9vw,140px);align-items:start}
+.intro p.big{margin:18px 0 0;font-size:clamp(26px,2.6vw,36px);line-height:1.28;letter-spacing:-.015em;max-width:19ch}
+.intro .sm{color:var(--mute);max-width:44ch;margin:34px 0 0}
+.ficha{display:grid;grid-template-columns:1fr 1fr;gap:38px 40px;margin:0}
+.ficha div{border-top:1px solid var(--line);padding-top:16px}
+.ficha dd{margin:8px 0 0;font-weight:400;font-size:clamp(17px,1.5vw,20px)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:clamp(40px,5vw,64px);flex-wrap:wrap}
+.head h2{margin:14px 0 0;font-weight:300;font-size:clamp(38px,4.4vw,60px);letter-spacing:-.03em;line-height:1}
+.head p{margin:0;color:var(--mute);max-width:36ch}
+.wide{display:grid;grid-template-columns:2fr 1fr;gap:clamp(14px,2vw,28px);margin-bottom:clamp(40px,5vw,64px)}
+.wide figure{margin:0;overflow:hidden}
+.wide img{width:100%;height:clamp(280px,40vw,580px);object-fit:cover;display:block}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,4vw,56px) clamp(14px,2vw,28px)}
+.it{display:block;text-align:left;width:100%;color:inherit;text-decoration:none}
+.it .im{overflow:hidden;background:var(--bg2)}
+.it img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s}
+.it:hover img{transform:scale(1.03)}
+.it .c{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:16px}
+.it .c span:first-child{font-size:17px;font-weight:400}
+.it .im{position:relative}
+.it .im::after{content:attr(data-cta);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);opacity:0;padding:12px 20px;border-radius:999px;background:rgba(236,232,226,.94);color:#111;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;transition:.35s;white-space:nowrap}
+.it:hover .im::after,.it:focus-visible .im::after{opacity:1;transform:translate(-50%,-50%)}
+.it .cta{display:inline-flex;align-items:center;gap:10px;margin-top:10px;color:var(--ink);border-bottom:1px solid rgba(236,232,226,.35);padding-bottom:4px;transition:border-color .2s,gap .2s}
+.it:hover .cta{border-color:var(--ink);gap:14px}
+.hint{display:flex;align-items:center;gap:10px;color:var(--mute);margin:-20px 0 30px}
+
+.grid.land .it img{aspect-ratio:16/10}
+.grid.land .it .im{background:#000}
+footer{display:flex;justify-content:space-between;gap:20px;padding:56px var(--pad) 64px;border-top:1px solid var(--line)}
+footer a{color:var(--mute);text-decoration:none}
+@media(max-width:900px){.intro{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wide{grid-template-columns:1fr}.wide figure+figure{display:none}}
+@media(max-width:600px){.top .n{display:none}.grid{grid-template-columns:1fr}.hero .go{left:var(--pad);right:auto;bottom:24px}.hero .t{bottom:84px}.script{left:40%;top:38%;font-size:17vw}.word{top:13%}.ficha{grid-template-columns:1fr 1fr;gap:28px 20px}}
+</style>
+<header class="top" id="top">
+  <a href="#inicio" class="lbl" style="color:#e9e4dd">Arq. David Rodríguez Levy</a>
+  <nav class="n" aria-label="Secciones"><a class="lbl" href="#imagenes">Imágenes</a><a class="lbl" href="#planos">Planos</a><a class="lbl" href="#modelos">Modelos 3D</a></nav>
+  <span class="lbl" style="color:#cfc9c1">Niza, Bogotá</span>
+</header>
+<main>
+<section class="hero" id="inicio">
+  <div class="scene">
+    <img class="bg" src="img/fondo.jpg" alt="Fachada principal de la Casa Ospina Duarte al atardecer, con el antejardín, la reja y el parqueadero">
+    <p class="word" aria-hidden="true">OSPINA</p>
+    <img class="fg" src="img/frente.webp" alt="" aria-hidden="true">
+    <p class="script" aria-hidden="true">Duarte</p>
+  </div>
+  <h1 class="sr">Casa Ospina Duarte</h1>
+  <div class="t"><p class="lbl" style="margin:0;color:#e2ddd5;line-height:2">Casa Ospina Duarte · Vivienda unifamiliar · 2026<br><span style="color:#b9b3ab">Niza, Bogotá</span></p></div>
+  <a class="go lbl" href="#proyecto" style="text-decoration:none">Recorrer la casa ↓</a>
+</section>
+<section class="sec intro" id="proyecto">
+  <div>
+    <p class="lbl">El proyecto</p>
+    <p class="big">Una casa de dos pisos que gira alrededor de un patio y de la luz.</p>
+    <p class="sm">Fachada en ladrillo y pañete blanco, balcón acristalado y un antejardín abierto a la calle. Por dentro, los espacios se organizan alrededor de un patio central que lleva luz y aire a toda la casa.</p>
+  </div>
+  <dl class="ficha">
+    <div><dt class="lbl">Área construida</dt><dd>342,80 m²</dd></div>
+    <div><dt class="lbl">Lote</dt><dd>12,00 × 26,00 m</dd></div>
+    <div><dt class="lbl">Pisos</dt><dd>2</dd></div>
+    <div><dt class="lbl">Ubicación</dt><dd>Barrio Niza, Bogotá</dd></div>
+    <div><dt class="lbl">Materiales</dt><dd>Ladrillo y pañete blanco</dd></div>
+    <div><dt class="lbl">Año</dt><dd>2026</dd></div>
+    <div style="grid-column:1/-1"><dt class="lbl">Diseño arquitectónico</dt><dd>Arq. David Rodríguez Levy</dd></div>
+  </dl>
+</section>
+<div class="rule"></div>
+<section class="sec" id="imagenes">
+  <div class="head"><div><span class="lbl">01 — Imágenes</span><h2>La casa en su luz</h2></div><p>Seis álbumes, del exterior a la habitación principal.</p></div>
+  <p class="hint lbl">Toca un álbum para ver todas sus fotos</p>
+  <div class="grid" id="gAlb"></div>
+</section>
+<div class="rule"></div>
+<section class="sec" id="planos">
+  <div class="head"><div><span class="lbl">02 — Planos</span><h2>Cómo se construye</h2></div><p>Once láminas de arquitectura, estructura y redes, en un visor que se recorre en 3D.</p></div>
+  <div class="grid land" id="gPl"></div>
+</section>
+<div class="rule"></div>
+<section class="sec" id="modelos">
+  <div class="head"><div><span class="lbl">03 — Modelos 3D</span><h2>La casa por dentro</h2></div><p>La casa, su estructura y sus redes en tres dimensiones. Arrastra para girarlas.</p></div>
+  <div class="grid land" id="gMo"></div>
+</section>
+</main>
+<footer><span class="lbl">Casa Ospina Duarte · 2026 · Diseño: Arq. David Rodríguez Levy</span><a class="lbl" href="#inicio">Volver arriba ↑</a></footer>
+
+<style>
+.ov{position:fixed;inset:0;z-index:30;background:var(--bg);display:none;flex-direction:column}
+.ov.on{display:flex;animation:fade .35s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.ovbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px var(--pad);border-bottom:1px solid var(--line);min-height:64px}
+.ovbar .x{min-height:44px;display:inline-flex;align-items:center;gap:10px}
+.ovbar .x:hover{color:#fff}
+.ovbar b{font-weight:400;font-size:15px}
+.ovbody{flex:1;min-height:0;overflow-y:auto}
+.ovbody iframe{width:100%;height:100%;border:0;display:block;background:#000}
+.alb{padding:clamp(48px,7vw,96px) var(--pad) 80px}
+.mos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+.mos button{overflow:hidden;display:block;cursor:zoom-in;position:relative}
+.mos img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.mos button:hover img{transform:scale(1.03)}
+.mos .big{grid-column:1/-1}.mos .big img{aspect-ratio:21/9}
+.mos figcaption{text-align:left;margin-top:12px;color:var(--mute);font-size:14px}
+@media(max-width:700px){.mos{grid-template-columns:1fr 1fr}.mos .big img{aspect-ratio:16/10}}
+.lb{position:fixed;inset:0;z-index:40;background:rgba(10,10,9,.98);display:none;grid-template-rows:auto minmax(0,1fr) auto}
+.lb.on{display:grid}
+.lbtop,.lbbot{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px var(--pad)}
+.lbtop button,.lbbot button{min-height:44px;min-width:44px;color:var(--ink)}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;min-height:0}
+.track::-webkit-scrollbar{display:none}
+.track figure{flex:0 0 100%;margin:0;scroll-snap-align:center;display:grid;place-items:center;padding:0 var(--pad)}
+.track img{max-width:100%;max-height:calc(100dvh - 160px);object-fit:contain}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovT">
+  <div class="ovbar"><button class="x lbl" id="ovX">← Volver</button><b id="ovT"></b><span class="lbl" id="ovN"></span></div>
+  <div class="ovbody" id="ovB"></div>
+</div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Visor de imágenes">
+  <div class="lbtop"><span class="lbl" id="lbCount"></span><button class="lbl" id="lbClose" aria-label="Cerrar">Cerrar ×</button></div>
+  <div class="track" id="track"></div>
+  <div class="lbbot"><button id="lbPrev" aria-label="Anterior">←</button><span id="lbCap" style="color:var(--mute);text-align:center"></span><button id="lbNext" aria-label="Siguiente">→</button></div>
+</div>
