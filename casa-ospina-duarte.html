@@ -20,6 +20,24 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .lbl{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);font-weight:400}
 .ph{filter:saturate(.62) contrast(.96) brightness(.9)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+.tut{position:absolute;right:var(--pad);bottom:calc(clamp(40px,7vh,80px) + 58px);z-index:2;display:inline-flex;align-items:center;gap:12px;padding:11px 18px 11px 14px;border:1px solid rgba(236,232,226,.45);border-radius:999px;background:rgba(12,11,10,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#ece8e2;cursor:pointer;transition:background .3s,border-color .3s}
+.tut:hover{background:rgba(236,232,226,.12);border-color:#ece8e2}
+.tut[hidden]{display:none}
+.tri{width:0;height:0;border-left:8px solid #ece8e2;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.vid{position:fixed;inset:0;z-index:60;background:rgba(8,7,6,.96);display:none;align-items:center;justify-content:center;padding:64px var(--pad) 32px}
+.vid.on{display:flex}
+.vid video{width:min(1280px,100%);max-height:100%;aspect-ratio:16/9;background:#000;border-radius:6px;outline:1px solid rgba(236,232,226,.1)}
+.vx{position:absolute;top:14px;right:var(--pad);min-height:44px;color:var(--ink)}
+.tt{position:fixed;right:var(--pad);bottom:24px;z-index:55;width:min(360px,calc(100% - 2*var(--pad)));display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:center;padding:12px;border:1px solid rgba(236,232,226,.14);border-radius:14px;background:rgba(17,15,13,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 18px 50px rgba(0,0,0,.5);opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s}
+.tt.on{opacity:1;transform:none}
+.tt[hidden]{display:none}
+.tt img{width:112px;aspect-ratio:16/10;object-fit:cover;border-radius:8px;display:block;cursor:pointer}
+.tt p{margin:0}.tt .h{font-size:15px;color:var(--ink);margin-bottom:4px}
+.ttb{display:flex;gap:14px;margin-top:10px}
+.ttb button{min-height:36px;color:var(--ink);padding:0}
+.ttb button:first-child{border-bottom:1px solid rgba(236,232,226,.5)}
+.ttb button:last-child{color:var(--mute)}
+@media(max-width:760px){.tut{left:var(--pad);right:auto;bottom:74px}.tt{left:var(--pad);right:var(--pad);width:auto}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..600&family=Pinyon+Script&display=swap" rel="stylesheet">
@@ -99,6 +117,7 @@ footer a{color:var(--mute);text-decoration:none}
   <h1 class="sr">Casa Ospina Duarte</h1>
   <div class="t"><p class="lbl" style="margin:0;color:#e2ddd5;line-height:2">Casa Ospina Duarte · Vivienda unifamiliar · 2026<br><span style="color:#b9b3ab">Niza, Bogotá</span></p></div>
   <a class="go lbl" href="#proyecto" style="text-decoration:none">Recorrer la casa ↓</a>
+  <button class="tut lbl" id="tutBtn" type="button" hidden><span class="tri" aria-hidden="true"></span>Cómo recorrer la página · 30 s</button>
 </section>
 <section class="sec intro" id="proyecto">
   <div>
@@ -166,6 +185,8 @@ footer a{color:var(--mute);text-decoration:none}
   <div class="ovbar"><button class="x lbl" id="ovX">← Volver</button><b id="ovT"></b><span class="lbl" id="ovN"></span></div>
   <div class="ovbody" id="ovB"></div>
 </div>
+<div class="vid" id="vid" role="dialog" aria-modal="true" aria-label="Video: cómo recorrer la página"><button class="vx lbl" id="vidX" type="button">Cerrar ×</button><video id="vidV" controls playsinline preload="none" poster="img/tutorial.jpg"></video></div>
+<div class="tt" id="tutToast" role="dialog" aria-label="Tutorial" hidden><img id="ttImg" src="img/tutorial.jpg" alt="Vista previa del video"><div><p class="h">¿Primera vez aquí?</p><p class="lbl" style="letter-spacing:.12em;line-height:1.6">Mira cómo recorrer la casa en 30 segundos</p><div class="ttb"><button class="lbl" id="ttGo" type="button">Ver video</button><button class="lbl" id="ttNo" type="button">Ahora no</button></div></div></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Visor de imágenes">
   <div class="lbtop"><span class="lbl" id="lbCount"></span><button class="lbl" id="lbClose" aria-label="Cerrar">Cerrar ×</button></div>
   <div class="track" id="track"></div>
@@ -266,6 +287,19 @@ function route(){const h=decodeURIComponent(location.hash.slice(1));
   const m=MODS.find(x=>x.h===h);if(m)return viewer(m,'modelos');
   lb.classList.remove('on');closeOv()}
 addEventListener('hashchange',route);route();
+// video tutorial: solo aparece si el archivo existe
+(function(){const SRC='img/tutorial.mp4?v=1',btn=document.getElementById('tutBtn'),ov=document.getElementById('vid'),v=document.getElementById('vidV'),toast=document.getElementById('tutToast');
+  const seen=()=>{try{return localStorage.getItem('tutVisto')==='1'}catch(e){return false}},mark=()=>{try{localStorage.setItem('tutVisto','1')}catch(e){}};
+  const hideToast=()=>{toast.classList.remove('on');setTimeout(()=>{toast.hidden=true},500)};
+  const open=()=>{mark();hideToast();if(!v.getAttribute('src'))v.src=SRC;ov.classList.add('on');document.body.style.overflow='hidden';const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{})};
+  const close=()=>{v.pause();ov.classList.remove('on');document.body.style.overflow=''};
+  btn.addEventListener('click',open);document.getElementById('ttGo').addEventListener('click',open);document.getElementById('ttImg').addEventListener('click',open);
+  document.getElementById('ttNo').addEventListener('click',()=>{mark();hideToast()});
+  document.getElementById('vidX').addEventListener('click',close);ov.addEventListener('click',e=>{if(e.target===ov)close()});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('on'))close()});
+  fetch(SRC,{method:'HEAD'}).then(r=>{if(!r.ok)return;btn.hidden=false;
+    if(!seen()&&!location.hash)setTimeout(()=>{toast.hidden=false;requestAnimationFrame(()=>toast.classList.add('on'))},2200)}).catch(()=>{});
+})();
 }
 </script>
 </body>

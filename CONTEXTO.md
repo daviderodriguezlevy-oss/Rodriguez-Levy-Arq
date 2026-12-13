@@ -34,6 +34,7 @@ Este archivo resume todo lo trabajado con Claude, para que una conversación nue
 - `casa-ospina-duarte.html`: página del proyecto Casa Ospina Duarte. **No se edita a mano.** Se genera así: `cat herramientas/head.html herramientas/app.js > casa-ospina-duarte.html`.
   - `head.html` tiene el estilo y el HTML. `app.js` tiene los álbumes (`ALBUMS`), los planos (`PLANS`) y los modelos (`MODS`).
   - Los visores y las portadas llevan `?v=AAAAMMDDhhmm`. Al cambiar algo, sube ese número para que el navegador no use la copia vieja.
+- **Video tutorial (30 s):** en la página del proyecto hay un botón "Cómo recorrer la página · 30 s" en la portada y un aviso la primera vez que alguien entra. Ambos están ocultos hasta que exista `img/tutorial.mp4`; la miniatura es `img/tutorial.jpg`. El video se hizo en Claude (animación "Cómo recorrer la Casa Ospina Duarte", slug 08065fa6-e65a-4a16-ab50-f26e351e1926) y se exporta desde allí en MP4.
 - `img/`: fotos con marca de agua "— ARQ. DAVID RODRÍGUEZ LEVY" abajo a la derecha (`herramientas/wm.py`). Cada foto tiene su miniatura `_t.jpg` de 720×405. `fondo.jpg` y `frente.webp` son la portada; van sin marca.
 - `planos/`: visor de planos en Three.js. Los datos están en `planos.json`: 11 láminas de 50×35 m; `segs`, `texts`, `circ`, `fx`. `herramientas/items.py` sirve para mover o escalar elementos de una lámina.
 - `modelo/`: maqueta en acrílico, con la simulación "Un día en la casa" (`dia.json`, generado con `herramientas/sim.py`).

@@ -93,6 +93,19 @@ function route(){const h=decodeURIComponent(location.hash.slice(1));
   const m=MODS.find(x=>x.h===h);if(m)return viewer(m,'modelos');
   lb.classList.remove('on');closeOv()}
 addEventListener('hashchange',route);route();
+// video tutorial: solo aparece si el archivo existe
+(function(){const SRC='img/tutorial.mp4?v=1',btn=document.getElementById('tutBtn'),ov=document.getElementById('vid'),v=document.getElementById('vidV'),toast=document.getElementById('tutToast');
+  const seen=()=>{try{return localStorage.getItem('tutVisto')==='1'}catch(e){return false}},mark=()=>{try{localStorage.setItem('tutVisto','1')}catch(e){}};
+  const hideToast=()=>{toast.classList.remove('on');setTimeout(()=>{toast.hidden=true},500)};
+  const open=()=>{mark();hideToast();if(!v.getAttribute('src'))v.src=SRC;ov.classList.add('on');document.body.style.overflow='hidden';const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{})};
+  const close=()=>{v.pause();ov.classList.remove('on');document.body.style.overflow=''};
+  btn.addEventListener('click',open);document.getElementById('ttGo').addEventListener('click',open);document.getElementById('ttImg').addEventListener('click',open);
+  document.getElementById('ttNo').addEventListener('click',()=>{mark();hideToast()});
+  document.getElementById('vidX').addEventListener('click',close);ov.addEventListener('click',e=>{if(e.target===ov)close()});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('on'))close()});
+  fetch(SRC,{method:'HEAD'}).then(r=>{if(!r.ok)return;btn.hidden=false;
+    if(!seen()&&!location.hash)setTimeout(()=>{toast.hidden=false;requestAnimationFrame(()=>toast.classList.add('on'))},2200)}).catch(()=>{});
+})();
 }
 </script>
 </body>
