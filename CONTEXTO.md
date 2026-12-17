@@ -64,3 +64,9 @@ Este archivo resume todo lo trabajado con Claude, para que una conversación nue
 - **Imágenes:** máximo 1600 px, con marca invisible y metadatos de autor (`herramientas/marca.py`). Para comprobar si una imagen copiada es suya: `python3 herramientas/marca.py verificar foto.jpg` (cerca de 100 % = es suya; una imagen ajena da alrededor de 50 %). Toda imagen nueva debe pasar por `marca.py marcar`.
 - **Buscadores:** `noimageindex` en las páginas y el archivo `_headers` para Cloudflare Pages.
 - **Pendiente del arquitecto:** pasar el sitio a Cloudflare Pages y volver privado el repositorio.
+
+## Presupuesto completo (17/12/2026)
+Hoja de cálculo en Claude: https://claude.ai/artifact/VVWJD8fVbx5ufJByRAgGj3
+Pestañas: Resumen, Supuestos, Presupuesto, Mano de obra (jornales 2026, cuadrillas por etapa, cronograma de 40 semanas), Pagos por mes (14 meses, escenario medio-alto).
+Supuestos: lote propio, administración delegada dirigida por el Arq. David Rodríguez Levy, tres escenarios de acabados.
+Totales: económico $1.290 M · medio-alto $1.677 M · alto $2.275 M. Obra de 40 semanas (≈9,2 meses); 14 meses desde el diseño hasta la mudanza.
