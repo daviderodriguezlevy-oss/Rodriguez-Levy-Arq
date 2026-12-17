@@ -1,0 +1,8 @@
+<script>
+/* Proteccion: datos cifrados (ver herramientas/proteger.py) y frenos al copiado. (c) Arq. David Rodriguez Levy */
+window.LD=async function(u){const t=await(await fetch(u)).text(),b=Uint8Array.from(atob(t.trim()),c=>c.charCodeAt(0));let s=0x9E3779B9^0x4C657679;for(let i=0;i<b.length;i++){s^=s<<13;s^=s>>>17;s^=s<<5;b[i]^=s&255}const r=new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip')));return JSON.parse(await r.text())};
+(function(){const no=e=>{const t=e.target;if(t&&t.closest&&t.closest('input,textarea'))return;e.preventDefault()};
+addEventListener('contextmenu',no);addEventListener('dragstart',no);addEventListener('selectstart',e=>{const t=e.target;if(t&&t.closest&&(t.closest('canvas,img')))e.preventDefault()});
+addEventListener('keydown',e=>{const k=(e.key||'').toLowerCase();if((e.ctrlKey||e.metaKey)&&(k==='s'||k==='p'||k==='u'))e.preventDefault()});
+const st=document.createElement('style');st.textContent='img,canvas{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}@media print{body *{visibility:hidden!important}body::after{visibility:visible;content:"© Arq. David Rodríguez Levy · Contenido protegido por derechos de autor";position:fixed;top:40%;left:0;right:0;text-align:center;font:16px sans-serif;color:#000}}';document.head.appendChild(st)})();
+</script>

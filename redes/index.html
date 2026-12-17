@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noimageindex">
+<meta name="copyright" content="© 2026 Arq. David Rodríguez Levy">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Redes 3D casa Ospina Duarte</title>
 <meta name="claude:search" content="Visor 3D interactivo, oscuro y futurista, de las redes e instalaciones de una casa de dos pisos: agua fría, agua caliente, sanitaria, aguas lluvias, gas y electricidad, cada una en su color. Se gira, acerca y filtra por red y por piso, con muros opacos o translúcidos de referencia. Tuberías luminosas tipo neón sobre fondo oscuro, como un holograma o un modelo de coordinación MEP.">
@@ -18,6 +20,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,200..800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+/* Proteccion: datos cifrados (ver herramientas/proteger.py) y frenos al copiado. (c) Arq. David Rodriguez Levy */
+window.LD=async function(u){const t=await(await fetch(u)).text(),b=Uint8Array.from(atob(t.trim()),c=>c.charCodeAt(0));let s=0x9E3779B9^0x4C657679;for(let i=0;i<b.length;i++){s^=s<<13;s^=s>>>17;s^=s<<5;b[i]^=s&255}const r=new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip')));return JSON.parse(await r.text())};
+(function(){const no=e=>{const t=e.target;if(t&&t.closest&&t.closest('input,textarea'))return;e.preventDefault()};
+addEventListener('contextmenu',no);addEventListener('dragstart',no);addEventListener('selectstart',e=>{const t=e.target;if(t&&t.closest&&(t.closest('canvas,img')))e.preventDefault()});
+addEventListener('keydown',e=>{const k=(e.key||'').toLowerCase();if((e.ctrlKey||e.metaKey)&&(k==='s'||k==='p'||k==='u'))e.preventDefault()});
+const st=document.createElement('style');st.textContent='img,canvas{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}@media print{body *{visibility:hidden!important}body::after{visibility:visible;content:"© Arq. David Rodríguez Levy · Contenido protegido por derechos de autor";position:fixed;top:40%;left:0;right:0;text-align:center;font:16px sans-serif;color:#000}}';document.head.appendChild(st)})();
+</script>
 </head>
 <body>
 <style>
@@ -198,7 +208,7 @@ R.setClearColor(0x0a0a0a,1);
 go('iso',true);size();
 function loop(n){if(anim)anim(n);OC.update();C.render();requestAnimationFrame(loop)}
 window.__go=go;window.__cam=CAM;window.__oc=OC;window.__clip=k=>document.querySelector(`#floors [data-f=${k}]`).click();
-fetch('redes.json'+location.search).then(r=>r.json()).then(d=>{build(d);document.getElementById('load').remove()}).catch(()=>{document.getElementById('load').textContent='No se pudieron cargar las redes.'});
+LD('r.txt'+location.search).then(d=>{build(d);document.getElementById('load').remove()}).catch(()=>{document.getElementById('load').textContent='No se pudieron cargar las redes.'});
 requestAnimationFrame(loop);
 }
 </script>

@@ -1,0 +1,10 @@
+# Cabeceras para Cloudflare Pages (GitHub Pages las ignora)
+/*
+  X-Robots-Tag: noimageindex
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff
+/img/*
+  X-Robots-Tag: noindex, noimageindex
+/herramientas/*
+  X-Robots-Tag: noindex

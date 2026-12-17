@@ -57,3 +57,10 @@ Este archivo resume todo lo trabajado con Claude, para que una conversación nue
   - una viga en diagonal por una columna corrida 22 cm;
   - cuatro columnas amarradas en una sola dirección;
   - un eje que se quiebra 77 cm.
+
+## Protección del contenido (17/12/2026)
+- **Datos cifrados:** los visores ya no leen JSON. Leen `planos/p.txt`, `modelo/m.txt`, `modelo/s.txt` (simulación), `estructura/e.txt` y `redes/r.txt`, que están comprimidos y cifrados. Para editarlos: `python3 herramientas/proteger.py descifrar planos/p.txt planos.json`, editar, y `python3 herramientas/proteger.py cifrar planos.json planos/p.txt 3`. Cada visor los abre con la función `LD()`.
+- **Frenos de copiado** (`herramientas/guardia.html`, pegado en la página del proyecto y en los 4 visores): sin clic derecho, sin arrastrar imágenes, sin Ctrl+S, Ctrl+P ni Ctrl+U, y al imprimir solo sale un aviso de derechos de autor.
+- **Imágenes:** máximo 1600 px, con marca invisible y metadatos de autor (`herramientas/marca.py`). Para comprobar si una imagen copiada es suya: `python3 herramientas/marca.py verificar foto.jpg` (cerca de 100 % = es suya; una imagen ajena da alrededor de 50 %). Toda imagen nueva debe pasar por `marca.py marcar`.
+- **Buscadores:** `noimageindex` en las páginas y el archivo `_headers` para Cloudflare Pages.
+- **Pendiente del arquitecto:** pasar el sitio a Cloudflare Pages y volver privado el repositorio.
